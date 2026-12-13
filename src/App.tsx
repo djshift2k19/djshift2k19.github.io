@@ -1,225 +1,244 @@
+import { useState } from 'react';
 import { Diagram } from './components/Diagram';
-import { Placeholder, SectionHead, ThemeToggle, useReveal } from './components/ui';
+import { Icon, Placeholder, ThemeToggle, useReveal, useScrollSpy } from './components/ui';
 import { awards, certifications, clientWork, skills, timeline } from './data/content';
-import { products } from './data/products';
-import { fullName, isSet, site } from './data/site';
+import { products, type Product } from './data/products';
+import { fullName, site } from './data/site';
 
-const pad = (n: number) => String(n).padStart(2, '0');
+const SECTIONS = [
+  { id: 'about', label: 'About' },
+  { id: 'products', label: 'Products' },
+  { id: 'clients', label: 'Client work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'credentials', label: 'Credentials' },
+];
+const IDS = SECTIONS.map((s) => s.id);
 
-function Nav() {
+function Sidebar() {
+  const active = useScrollSpy(IDS);
   return (
-    <header className="topbar">
-      <a className="brand" href="#top" aria-label={`${fullName()}, back to top`}>
-        <span className="brand-mark" aria-hidden="true">S</span>
-        <span className="brand-name">{fullName()}</span>
-      </a>
-      <nav aria-label="Sections">
-        <ul>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#clients">Client work</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#contact">Contact</a></li>
+    <header className="side">
+      <div>
+        <h1 className="name">
+          <a href="#top">
+            {site.firstName} <Placeholder value={site.surname}>{(v) => v}</Placeholder>
+          </a>
+        </h1>
+        <p className="role">Salesforce Developer · Full-stack</p>
+        <p className="pitch">
+          I build on Salesforce for banks, manufacturers and logistics companies, and I ship my own React + Postgres
+          products.
+        </p>
+        <p className="status">
+          <span className="status-dot" aria-hidden="true" /> Open to developer roles · {site.location}
+        </p>
+
+        <nav className="toc" aria-label="Sections">
+          <ul>
+            {SECTIONS.map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className={active === s.id ? 'active' : undefined} aria-current={active === s.id ? 'true' : undefined}>
+                  <span className="toc-line" aria-hidden="true" />
+                  <span className="toc-label">{s.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <div className="side-foot">
+        <ul className="socials" aria-label="Links">
+          <li>
+            <a className="icon-btn" href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub">{Icon.github}</a>
+          </li>
+          <Placeholder value={site.linkedin}>
+            {(v) => (
+              <li>
+                <a className="icon-btn" href={v} target="_blank" rel="noreferrer" aria-label="LinkedIn">{Icon.linkedin}</a>
+              </li>
+            )}
+          </Placeholder>
+          <Placeholder value={site.email}>
+            {(v) => (
+              <li>
+                <a className="icon-btn" href={`mailto:${v}`} aria-label={`Email ${v}`}>{Icon.mail}</a>
+              </li>
+            )}
+          </Placeholder>
+          <li>
+            <ThemeToggle />
+          </li>
         </ul>
-      </nav>
-      <ThemeToggle />
+      </div>
     </header>
   );
 }
 
-function Hero() {
+function SectionTitle({ id, children }: { id: string; children: string }) {
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <p className="hero-kicker load" style={{ ['--d' as string]: 0 }}>
-        <span className="dot" aria-hidden="true" /> {site.firstName} <Placeholder value={site.surname}>{(v) => v}</Placeholder>
-        <span className="sep" aria-hidden="true">/</span> {site.role}
-        <span className="sep" aria-hidden="true">/</span> {site.location}
-      </p>
-      <h1 id="hero-title" className="load" style={{ ['--d' as string]: 1 }}>
-        Salesforce developer who also ships <em>full-stack</em> React&nbsp;+&nbsp;Postgres products.
-      </h1>
-      <p className="hero-lede load" style={{ ['--d' as string]: 2 }}>
-        By day I build Apex, LWC and Flow solutions for banks, manufacturers and logistics companies. I also design
-        and ship my own products, from Salesforce-native platforms to multi-tenant apps with row-level security.
-      </p>
-      <div className="hero-cta load" style={{ ['--d' as string]: 3 }}>
-        <a className="btn btn-solid" href="#products">See the products</a>
-        <a className="btn btn-ghost" href="#contact">Get in touch</a>
-      </div>
-
-      <dl className="spec load" style={{ ['--d' as string]: 4 }}>
-        <div>
-          <dt>Platform</dt>
-          <dd>Apex · LWC · Flow Orchestration · Experience Cloud · Field Service</dd>
-        </div>
-        <div>
-          <dt>Product</dt>
-          <dd>React · TypeScript · Node · PostgreSQL (RLS) · Supabase</dd>
-        </div>
-        <div>
-          <dt>Track record</dt>
-          <dd>Intern → Intermediate in two years · 5× Salesforce certified</dd>
-        </div>
-      </dl>
-    </section>
+    <h2 className="section-title" id={`${id}-title`}>
+      {children}
+    </h2>
   );
 }
 
 function About() {
   return (
-    <section className="section about" aria-labelledby="about-title">
-      <SectionHead index="01" label="About" id="about-title" title={<>Self-taught, then <em>fast</em>.</>} />
-      <div className="about-grid">
-        <div className="prose" data-reveal>
-          <p>
-            I taught myself Salesforce before anyone paid me to write it. In January 2024 I joined Cloud23, a
-            Salesforce partner, as an intern. Two years later I’m an Intermediate Salesforce Developer, leading builds
-            from solution design to production go-live.
-          </p>
-          <p>
-            Most of my days are spent in Apex, LWC and Flow: onboarding journeys for an investment bank, quoting for a
-            manufacturer, warehouse operations for a logistics company. I care about the parts that are easy to skip,
-            like bulk-safe code, user-mode security, real tests and a runbook before release.
-          </p>
-          <p>
-            Partners are moving from pure Salesforce work to custom development, and I’ve moved with them. I now build
-            full-stack products too, in React, TypeScript and PostgreSQL, with the same discipline: rules enforced where
-            they cannot be bypassed, and tests that prove them.
-          </p>
-        </div>
-        <ul className="skills" data-reveal aria-label="Skills">
-          {skills.map((s) => (
-            <li key={s.group}>
-              <h3>{s.group}</h3>
-              <p>{s.items.join(' · ')}</p>
-            </li>
-          ))}
-        </ul>
+    <section id="about" className="section" aria-labelledby="about-title">
+      <SectionTitle id="about">About</SectionTitle>
+      <div className="prose">
+        <p>
+          I taught myself Salesforce before anyone paid me to write it. In January 2024 I joined{' '}
+          <strong>Cloud23</strong>, a Salesforce partner, as an intern. Two years later I’m an{' '}
+          <strong>Intermediate Salesforce Developer</strong>, leading builds from solution design to production go-live.
+        </p>
+        <p>
+          Most days I’m in Apex, LWC and Flow: onboarding journeys for an investment bank, quoting for a manufacturer,
+          warehouse operations for a logistics company. I care about the parts that are easy to skip, like bulk-safe
+          code, user-mode security, real tests and a runbook before release.
+        </p>
+        <p>
+          Partners are moving from pure Salesforce work to custom development, and I’ve moved with them. I now build{' '}
+          <strong>full-stack products</strong> in React, TypeScript and PostgreSQL with the same discipline: rules
+          enforced where they can’t be bypassed, and tests that prove them.
+        </p>
       </div>
+      <dl className="skills">
+        {skills.map((s) => (
+          <div key={s.group}>
+            <dt>{s.group}</dt>
+            <dd>{s.items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
 
-function Products() {
+function ProductRow({ p, open, onToggle }: { p: Product; open: boolean; onToggle: () => void }) {
+  const panelId = `${p.id}-panel`;
   return (
-    <section className="section products" id="products" aria-labelledby="products-title">
-      <SectionHead
-        index="02"
-        label="Featured products"
-        id="products-title"
-        title={<>Things I designed and <em>built</em> myself.</>}
-      />
-      <ol className="product-index" data-reveal aria-label="Product list">
-        {products.map((p, i) => (
-          <li key={p.id}>
-            <a href={`#${p.id}`}>
-              <span className="pi-num">{pad(i + 1)}</span>
-              <span className="pi-name">{p.name}</span>
-              <span className="pi-kind">{p.kind}</span>
-            </a>
-          </li>
+    <li className={`row product${open ? ' open' : ''}`} id={p.id} data-reveal>
+      <button type="button" className="row-hit" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
+        <span className="row-meta">{p.kind}</span>
+        <span className="row-main">
+          <span className="row-title">
+            {p.name}
+            <span className="chev" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m4 6 4 4 4-4" />
+              </svg>
+            </span>
+          </span>
+          <span className="row-desc">{p.tagline}</span>
+          <span className="pills">
+            {p.stack.slice(0, 5).map((s) => (
+              <span key={s} className="pill">{s}</span>
+            ))}
+          </span>
+        </span>
+      </button>
+
+      <div className="panel" id={panelId} role="region" aria-labelledby={`${p.id}-name`}>
+        <div className="panel-inner" inert={!open}>
+          <span id={`${p.id}-name`} className="sr-only">{p.name} details</span>
+          <div className="panel-grid">
+            <div>
+              <h3>Problem</h3>
+              <p>{p.problem}</p>
+            </div>
+            <div>
+              <h3>What I built</h3>
+              <p>{p.built}</p>
+            </div>
+          </div>
+          <figure className="figure">
+            <div className="diagram-scroll" tabIndex={0} aria-label={`${p.name} architecture diagram, scrollable`}>
+              <Diagram spec={p.diagram} />
+            </div>
+            <figcaption>Architecture: {p.diagram.title.replace(/ architecture$| pipeline$/i, '')}</figcaption>
+          </figure>
+          <h3>Highlights</h3>
+          <ul className="ticks">
+            {p.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+          <p className="full-stack">{p.stack.join(' · ')}</p>
+          <Placeholder value={p.link}>
+            {(href) => (
+              <a className="text-link" href={href} target="_blank" rel="noreferrer">
+                View project {Icon.arrow}
+              </a>
+            )}
+          </Placeholder>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function Products() {
+  const [open, setOpen] = useState<string | null>(null);
+  return (
+    <section id="products" className="section" aria-labelledby="products-title">
+      <SectionTitle id="products">Products</SectionTitle>
+      <p className="lede">Eight things I designed and built myself. Open one for the problem, the architecture and the trade-offs.</p>
+      <ol className="rows">
+        {products.map((p) => (
+          <ProductRow key={p.id} p={p} open={open === p.id} onToggle={() => setOpen(open === p.id ? null : p.id)} />
         ))}
       </ol>
-
-      <div className="product-list">
-        {products.map((p, i) => (
-          <article key={p.id} id={p.id} className="product" aria-labelledby={`${p.id}-title`} data-reveal>
-            <header className="product-head">
-              <span className="product-num" aria-hidden="true">{pad(i + 1)}</span>
-              <div>
-                <p className="product-kind">{p.kind}</p>
-                <h3 id={`${p.id}-title`}>{p.name}</h3>
-                <p className="product-tagline">{p.tagline}</p>
-              </div>
-            </header>
-
-            <div className="product-body">
-              <div className="product-text">
-                <h4>Problem</h4>
-                <p>{p.problem}</p>
-                <h4>What I built</h4>
-                <p>{p.built}</p>
-              </div>
-              <figure className="product-figure">
-                <div className="diagram-scroll" tabIndex={0} aria-label={`${p.name} architecture diagram`}>
-                  <Diagram spec={p.diagram} />
-                </div>
-                <figcaption>
-                  <span className="lg lg-ui" /> UI <span className="lg lg-key" /> core <span className="lg lg-data" /> data
-                  <span className="lg lg-ext" /> external
-                </figcaption>
-              </figure>
-            </div>
-
-            <div className="product-foot">
-              <div>
-                <h4>Architecture highlights</h4>
-                <ul className="highlights">
-                  {p.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h4>Stack</h4>
-                <ul className="chips" aria-label={`${p.name} stack`}>
-                  {p.stack.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-                <Placeholder value={p.link}>
-                  {(href) => (
-                    <a className="product-link" href={href} target="_blank" rel="noreferrer">
-                      View {p.name} <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                </Placeholder>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
     </section>
   );
 }
 
 function ClientWork() {
   return (
-    <section className="section clients" id="clients" aria-labelledby="clients-title">
-      <SectionHead index="03" label="Client work" id="clients-title" title={<>Delivered for clients at <em>Cloud23</em>.</>} />
-      <p className="section-note" data-reveal>
-        Client names are left out on purpose. Each card is a build I worked on, described by industry.
-      </p>
-      <ul className="client-grid">
+    <section id="clients" className="section" aria-labelledby="clients-title">
+      <SectionTitle id="clients">Client work</SectionTitle>
+      <p className="lede">Builds I delivered at Cloud23, listed by industry. Client names are left out on purpose.</p>
+      <ol className="rows">
         {clientWork.map((c) => (
-          <li key={c.industry} className="client" data-reveal>
-            <p className="client-industry">{c.industry}</p>
-            <h3>{c.title}</h3>
-            <p className="client-summary">{c.summary}</p>
-            <ul className="client-points">
-              {c.points.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
-            <p className="client-tags">{c.tags.join(' · ')}</p>
+          <li key={c.industry} className="row static" data-reveal>
+            <span className="row-meta">{c.industry}</span>
+            <div className="row-main">
+              <h3 className="row-title">{c.title}</h3>
+              <p className="row-desc">{c.summary}</p>
+              <ul className="dash">
+                {c.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+              <span className="pills">
+                {c.tags.map((t) => (
+                  <span key={t} className="pill">{t}</span>
+                ))}
+              </span>
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   );
 }
 
 function Experience() {
   return (
-    <section className="section experience" id="experience" aria-labelledby="exp-title">
-      <SectionHead index="04" label="Experience" id="exp-title" title={<>Intern to intermediate in <em>two years</em>.</>} />
-      <ol className="timeline">
-        {timeline.map((t) => (
-          <li key={t.when} className={t.current ? 'current' : undefined} data-reveal>
-            <p className="t-when">{t.when}</p>
-            <div className="t-body">
-              <h3>{t.title}</h3>
-              {t.org && <p className="t-org">{t.org}</p>}
-              <p>{t.body}</p>
+    <section id="experience" className="section" aria-labelledby="experience-title">
+      <SectionTitle id="experience">Experience</SectionTitle>
+      <ol className="rows">
+        {[...timeline].reverse().map((t) => (
+          <li key={t.when} className="row static" data-reveal>
+            <span className="row-meta">{t.when}</span>
+            <div className="row-main">
+              <h3 className="row-title">
+                {t.title}
+                {t.org && <span className="at"> · {t.org}</span>}
+                {t.current && <span className="now">Current</span>}
+              </h3>
+              <p className="row-desc">{t.body}</p>
             </div>
           </li>
         ))}
@@ -230,35 +249,29 @@ function Experience() {
 
 function Credentials() {
   return (
-    <section className="section creds" aria-labelledby="creds-title">
-      <SectionHead index="05" label="Certifications & awards" id="creds-title" title={<>Certified five times. <em>Recognised</em> twice.</>} />
-      <div className="creds-grid">
-        <div data-reveal>
-          <h3 className="creds-sub">Salesforce certifications</h3>
-          <ul className="certs">
+    <section id="credentials" className="section" aria-labelledby="credentials-title">
+      <SectionTitle id="credentials">Credentials</SectionTitle>
+      <div className="creds" data-reveal>
+        <div>
+          <h3 className="creds-h">Salesforce certifications</h3>
+          <ul className="ticks">
             {certifications.map((c) => (
-              <li key={c}>
-                <span className="cert-badge" aria-hidden="true" />
-                Salesforce Certified {c}
-              </li>
+              <li key={c}>{c}</li>
             ))}
           </ul>
           <Placeholder value={site.trailhead}>
             {(href) => (
-              <a className="product-link" href={href} target="_blank" rel="noreferrer">
-                Verify on Trailhead <span aria-hidden="true">↗</span>
+              <a className="text-link" href={href} target="_blank" rel="noreferrer">
+                Verify on Trailhead {Icon.arrow}
               </a>
             )}
           </Placeholder>
         </div>
-        <div data-reveal>
-          <h3 className="creds-sub">Awards</h3>
+        <div>
+          <h3 className="creds-h">Awards at Cloud23</h3>
           <ul className="awards">
             {awards.map((a) => (
-              <li key={a.title}>
-                <p className="award-title">“{a.title}”</p>
-                <p className="award-org">{a.org}</p>
-              </li>
+              <li key={a.title}>“{a.title}”</li>
             ))}
           </ul>
         </div>
@@ -269,30 +282,33 @@ function Credentials() {
 
 function Contact() {
   return (
-    <section className="section contact" id="contact" aria-labelledby="contact-title">
-      <SectionHead index="06" label="Contact" id="contact-title" title={<>Looking for a developer who can <em>ship</em>?</>} />
-      <p className="contact-lede" data-reveal>
-        I’m open to developer roles where Salesforce and full-stack work meet. The fastest way to reach me is email.
+    <section id="contact" className="section contact" aria-labelledby="contact-title">
+      <SectionTitle id="contact">Contact</SectionTitle>
+      <p className="prose-p">
+        I’m looking for a developer role where Salesforce and full-stack work meet. Reach me through any of these:
       </p>
-      <ul className="contact-links" data-reveal>
+      <ul className="contact-list">
         <Placeholder value={site.email}>
           {(v) => (
             <li>
-              <a href={`mailto:${v}`}><span className="cl-k">Email</span><span className="cl-v">{v}</span></a>
+              <a className="text-link" href={`mailto:${v}`}>{v} {Icon.arrow}</a>
             </li>
           )}
         </Placeholder>
         <Placeholder value={site.linkedin}>
           {(v) => (
             <li>
-              <a href={v} target="_blank" rel="noreferrer"><span className="cl-k">LinkedIn</span><span className="cl-v">{v.replace(/^https?:\/\/(www\.)?/, '')}</span></a>
+              <a className="text-link" href={v} target="_blank" rel="noreferrer">LinkedIn {Icon.arrow}</a>
             </li>
           )}
         </Placeholder>
         <li>
-          <a href={site.github} target="_blank" rel="noreferrer"><span className="cl-k">GitHub</span><span className="cl-v">github.com/djshift2k19</span></a>
+          <a className="text-link" href={site.github} target="_blank" rel="noreferrer">github.com/djshift2k19 {Icon.arrow}</a>
         </li>
       </ul>
+      <p className="colophon">
+        Built by {fullName()} with React, TypeScript and Vite. Set in IBM Plex. Hosted on GitHub Pages.
+      </p>
     </section>
   );
 }
@@ -300,11 +316,10 @@ function Contact() {
 export default function App() {
   useReveal();
   return (
-    <>
+    <div className="shell" id="top">
       <a className="skip" href="#main">Skip to content</a>
-      <Nav />
+      <Sidebar />
       <main id="main">
-        <Hero />
         <About />
         <Products />
         <ClientWork />
@@ -312,13 +327,6 @@ export default function App() {
         <Credentials />
         <Contact />
       </main>
-      <footer className="footer">
-        <p>© {new Date().getFullYear()} {fullName()} · Johannesburg</p>
-        <p>
-          Built with React, TypeScript and Vite.{' '}
-          {isSet(site.github) && <a href={`${site.github}/djshift2k19.github.io`}>Source</a>}
-        </p>
-      </footer>
-    </>
+    </div>
   );
 }

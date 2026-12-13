@@ -3,29 +3,21 @@
 import { Resvg } from '@resvg/resvg-js';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const grid = Array.from({ length: 40 }, (_, i) => `<line x1="${i * 32}" y1="0" x2="${i * 32}" y2="630"/>`).join('') +
-  Array.from({ length: 20 }, (_, i) => `<line x1="0" y1="${i * 32}" x2="1200" y2="${i * 32}"/>`).join('');
-
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs><radialGradient id="g" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff6b2c" stop-opacity="0.28"/><stop offset="1" stop-color="#ff6b2c" stop-opacity="0"/></radialGradient></defs>
-  <rect width="1200" height="630" fill="#0d0f12"/>
-  <g stroke="#ece8df" stroke-opacity="0.05">${grid}</g>
-  <rect width="1200" height="630" fill="url(#g)"/>
-  <rect x="80" y="80" width="56" height="56" rx="12" fill="#ff6b2c"/>
-  <text x="108" y="124" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="40" fill="#0d0f12">S</text>
-  <text x="160" y="117" font-family="Menlo" font-size="22" letter-spacing="3" fill="#b0aca2">SHEPHERD · SALESFORCE DEVELOPER · JOHANNESBURG</text>
-  <text font-family="Georgia" font-size="76" fill="#ece8df">
-    <tspan x="80" y="290">Salesforce developer who</tspan>
-    <tspan x="80" y="378">also ships <tspan font-style="italic" fill="#ff6b2c">full-stack</tspan></tspan>
-    <tspan x="80" y="466">React + Postgres products.</tspan>
+  <rect width="1200" height="630" fill="#fafaf9"/>
+  <text x="96" y="150" font-family="Helvetica Neue" font-weight="600" font-size="64" letter-spacing="-2" fill="#1c1b19">Shepherd</text>
+  <text x="96" y="206" font-family="Helvetica Neue" font-weight="500" font-size="30" fill="#1c1b19">Salesforce Developer · Full-stack</text>
+  <text font-family="Helvetica Neue" font-size="40" fill="#57534e">
+    <tspan x="96" y="330">Salesforce developer who also ships</tspan>
+    <tspan x="96" y="384">full-stack React + Postgres products.</tspan>
   </text>
-  <line x1="80" y1="530" x2="1120" y2="530" stroke="#ece8df" stroke-opacity="0.2"/>
-  <text x="80" y="570" font-family="Menlo" font-size="20" fill="#8d8a82">APEX · LWC · FLOW · REACT · TYPESCRIPT · POSTGRES</text>
-  <text x="1120" y="570" text-anchor="end" font-family="Menlo" font-size="20" fill="#ff6b2c">djshift2k19.github.io</text>
+  <line x1="96" y1="500" x2="1104" y2="500" stroke="#d6d3d1"/>
+  <text x="96" y="548" font-family="Menlo" font-size="20" letter-spacing="2" fill="#736d68">APEX · LWC · FLOW · REACT · TYPESCRIPT · POSTGRES</text>
+  <text x="1104" y="548" text-anchor="end" font-family="Menlo" font-size="20" fill="#1c1b19">djshift2k19.github.io</text>
 </svg>`;
 
 const render = (svg, width) =>
-  new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { loadSystemFonts: true, defaultFontFamily: 'Georgia' } }).render().asPng();
+  new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { loadSystemFonts: true, defaultFontFamily: 'Helvetica Neue' } }).render().asPng();
 
 writeFileSync('public/og.png', render(og, 1200));
 writeFileSync('public/apple-touch-icon.png', render(readFileSync('public/favicon.svg', 'utf8'), 180));
