@@ -93,7 +93,7 @@ const SKILLS: { title: string; icon: string; items: string[] }[] = [
   {
     title: 'Full-stack',
     icon: 'M7 6 3 10l4 4M13 6l4 4-4 4M11 4.5 9 15.5',
-    items: ['React', 'TypeScript', 'Next.js', 'Vite', 'Node', 'Fastify & Hono', 'PostgreSQL + RLS', 'Supabase', 'Chrome extensions'],
+    items: ['React 19', 'TypeScript', 'Next.js', 'Vite', 'Node', 'Fastify & Hono', 'PostgreSQL + RLS', 'Supabase', 'Chrome extensions'],
   },
   {
     title: 'Integrations',

@@ -350,7 +350,7 @@ export function Footer() {
   const time = useJhbTime();
   return (
     <footer className="foot wrap">
-      <p>© {new Date().getFullYear()} {site.firstName} {site.surname}. Designed and built by me.</p>
+      <p>© {new Date().getFullYear()} {site.firstName} {site.surname} · Built with React 19, TypeScript and Vite</p>
       <p>Johannesburg · {time} SAST</p>
       <button type="button" className="to-top" onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}>
         Back to top <Arrow dir="up" />

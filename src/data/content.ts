@@ -252,6 +252,6 @@ export const skills: { group: string; items: string[] }[] = [
     items: ['Apex (enterprise patterns, Batch, Platform Events)', 'LWC', 'Flow & Flow Orchestration', 'Visualforce', 'SOQL', 'SFDX / CLI'],
   },
   { group: 'Clouds', items: ['Sales Cloud', 'Field Service', 'Experience Cloud', 'B2B Commerce'] },
-  { group: 'Full-stack', items: ['React', 'TypeScript', 'Vite', 'Node / Express', 'PostgreSQL (RLS)', 'Supabase', 'Chrome extensions'] },
+  { group: 'Full-stack', items: ['React 19', 'TypeScript', 'Vite', 'Node / Express', 'PostgreSQL (RLS)', 'Supabase', 'Chrome extensions'] },
   { group: 'Integrations', items: ['SharePoint', 'DocuSign', 'DocFox', 'REST APIs', 'Named Credentials'] },
 ];

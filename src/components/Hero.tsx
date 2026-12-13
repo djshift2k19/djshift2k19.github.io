@@ -117,7 +117,7 @@ function Rotator() {
   }, []);
   return (
     <p className="rotator">
-      <span className="sr-only">I build Apex, Lightning Web Components, Flows, React apps, Postgres policies and integrations.</span>
+      <span className="sr-only">I build Apex, Lightning Web Components, Flows, React 19 apps, Postgres policies and integrations.</span>
       <span className="rot-lead" aria-hidden="true">
         I build
       </span>{' '}

@@ -172,7 +172,7 @@ export const rotating = [
   'Apex services',
   'Lightning Web Components',
   'Flow orchestrations',
-  'React apps',
+  'React 19 apps',
   'Postgres RLS policies',
   'Chrome extensions',
   'PDF engines',
@@ -180,4 +180,4 @@ export const rotating = [
 ];
 
 export const marqueeA = ['Apex', 'Lightning Web Components', 'Flow Orchestration', 'Platform Events', 'Batch & Queueable', 'Visualforce', 'SOQL', 'Experience Cloud', 'Field Service', 'B2B Commerce', 'Sales Cloud', 'SFDX'];
-export const marqueeB = ['React', 'TypeScript', 'Vite', 'Node', 'Express', 'Fastify', 'Hono', 'PostgreSQL', 'Row-level security', 'Supabase', 'Playwright', 'Docker'];
+export const marqueeB = ['React 19', 'TypeScript', 'Vite', 'Node', 'Express', 'Fastify', 'Hono', 'PostgreSQL', 'Row-level security', 'Supabase', 'Playwright', 'Docker'];
