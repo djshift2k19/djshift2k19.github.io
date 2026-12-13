@@ -16,11 +16,11 @@ export function ComponentWall() {
   return (
     <section className="wall-sec wrap" id="components" aria-labelledby="wall-title">
       <p className="kicker" data-reveal>
-        <span className="k-num">03</span> The component wall
+        <span className="k-num">03·b</span> The full wall
       </p>
       <div className="wall-head">
         <h2 id="wall-title" className="display" data-reveal>
-          {wall.length} Lightning Web Components <span className="outline">later.</span>
+          All {wall.length} <em className="ital">components.</em>
         </h2>
         <p className="wall-intro" data-reveal>
           Components I built or extended across my products and client work. Filter by what they do, and hover any tag to see
@@ -243,7 +243,7 @@ export function Resume() {
         <span className="k-num">01·c</span> Resume
       </p>
       <h2 id="resume-title" className="display" data-reveal>
-        Intern to intermediate <span className="outline">in two years.</span>
+        Intern to intermediate <em className="ital">in two years.</em>
       </h2>
       {cv && (
         <a className="btn btn-ink resume-cv" href={cv} download={`${site.firstName}-${site.surname}-CV.pdf`} data-reveal>
@@ -251,63 +251,53 @@ export function Resume() {
         </a>
       )}
 
-      <div className="resume-grid">
-        <div>
-          <h3 className="col-h" data-reveal>
-            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-              <path d="M3 7h14v9H3zM7.5 7V4.5h5V7M3 11h14" />
-            </svg>
-            Experience
-          </h3>
-          <ol className="tl">
-            {items.map((s) => (
-              <li key={s.when} className={`tl-item${s.current ? ' now' : ''}`} data-reveal>
-                <p className="tl-when">{s.when}</p>
-                <h4 className="tl-title">{s.title}</h4>
-                {s.org && <p className="tl-org">{s.org}</p>}
-                <p className="tl-body">{s.body}</p>
-                {s.points && (
-                  <ul className="tl-points">
-                    {s.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ol>
-        </div>
+      <ol className="career">
+        {items.map((s) => (
+          <li key={s.when} className={`career-row${s.current ? ' now' : ''}`} data-reveal>
+            <p className="cr-when">
+              {s.when}
+              {s.current && <span className="cr-now">Now</span>}
+            </p>
+            <div className="cr-body">
+              <h3 className="cr-title">{s.title}</h3>
+              {s.org && <p className="cr-org">{s.org}</p>}
+              <p className="cr-text">{s.body}</p>
+              {s.points && (
+                <ul className="cr-points">
+                  {s.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
 
-        <div className="creds-col">
-          <h3 className="col-h" data-reveal>
-            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-              <path d="M10 2.5 16 5v4.5c0 3.8-2.6 6.6-6 8-3.4-1.4-6-4.2-6-8V5zM7 10l2 2 4-4" />
-            </svg>
-            Certifications
+      <div className="creds">
+        <div className="creds-certs" data-reveal>
+          <h3 className="creds-h">
+            Salesforce certifications <span className="creds-count">5</span>
           </h3>
-          <ol className="tl tl-certs">
-            {certifications.map((c) => (
-              <li key={c} className="tl-item" data-reveal>
-                <p className="tl-when">Salesforce Certified</p>
-                <h4 className="tl-title">{c}</h4>
+          <ol className="cert-list">
+            {certifications.map((c, i) => (
+              <li key={c}>
+                <span className="cert-n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="cert-name">{c}</span>
               </li>
             ))}
           </ol>
           <Placeholder value={site.trailhead}>
             {(href) => (
-              <a className="text-link verify" href={href} target="_blank" rel="noreferrer" data-reveal>
+              <a className="text-link verify" href={href} target="_blank" rel="noreferrer">
                 Verify all five on Trailhead <Arrow />
               </a>
             )}
           </Placeholder>
-
-          <h3 className="col-h awards-h" data-reveal>
-            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-              <path d="M10 12.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM7 11.5 6 17.5l4-2 4 2-1-6" />
-            </svg>
-            Awards at Cloud23
-          </h3>
-          <div className="stickers" data-reveal>
+        </div>
+        <div className="creds-awards" data-reveal>
+          <h3 className="creds-h">Awards at Cloud23</h3>
+          <div className="stickers">
             {awards.map((a) => (
               <Sticker key={a.title} text={a.title} small={a.org} />
             ))}

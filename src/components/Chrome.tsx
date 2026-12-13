@@ -120,27 +120,3 @@ export function Cursor() {
   }, []);
   return <div className="cursor is-gone" ref={ring} aria-hidden="true" />;
 }
-
-/** Floating back-to-top button, shown once the page has scrolled. */
-export function BackToTop() {
-  const ref = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const on = () => ref.current?.classList.toggle('show', window.scrollY > 700);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
-  return (
-    <button
-      ref={ref}
-      type="button"
-      className="to-top-fab"
-      aria-label="Back to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}
-    >
-      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" />
-      </svg>
-    </button>
-  );
-}

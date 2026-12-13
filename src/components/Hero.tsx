@@ -4,26 +4,27 @@ import { rotating } from '../data/wall';
 import { cv, photo, photoSmall } from './assets';
 import { Arrow, prefersReducedMotion, useJhbTime } from './ui';
 
-/** A rounded portrait, tilted, with an offset outline frame and a certification sticker. */
-export function Portrait({ variant = 'hero' }: { variant?: 'hero' | 'about' }) {
+/**
+ * The portrait, printed like a plate in a magazine: square edges, crop marks at the corners,
+ * a figure caption, and a certification seal whose lettering turns slowly.
+ */
+export function Portrait() {
   return (
-    <figure className={`portrait portrait-${variant}`}>
-      <span className="portrait-outline" aria-hidden="true" />
-      <div className="portrait-frame">
+    <figure className="plate">
+      <span className="crop tl" aria-hidden="true" />
+      <span className="crop tr" aria-hidden="true" />
+      <span className="crop bl" aria-hidden="true" />
+      <span className="crop br" aria-hidden="true" />
+      <div className="plate-img">
         {photo ? (
           <img
             src={photo}
-            {...(photoSmall
-              ? {
-                  srcSet: `${photoSmall} 480w, ${photo} 880w`,
-                  sizes: variant === 'hero' ? '(max-width: 760px) 56vw, 29vw' : '(max-width: 1000px) 20rem, 27rem',
-                }
-              : {})}
+            {...(photoSmall ? { srcSet: `${photoSmall} 480w, ${photo} 880w`, sizes: '(max-width: 760px) min(62vw, 17rem), 27vw' } : {})}
             alt={`Portrait of ${site.firstName} ${site.surname}`}
             width={880}
             height={1320}
             decoding="async"
-            {...(variant === 'hero' ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
+            fetchPriority="high"
           />
         ) : (
           <div className="monogram" role="img" aria-label={`${site.firstName} ${site.surname} monogram`}>
@@ -32,14 +33,33 @@ export function Portrait({ variant = 'hero' }: { variant?: 'hero' | 'about' }) {
           </div>
         )}
       </div>
-      {variant === 'hero' && (
-        <span className="portrait-badge" aria-hidden="true">
-          <b>5×</b> Salesforce
-          <br />
-          certified
+      <figcaption>
+        <span>Fig. 01</span>
+        <span>
+          {site.firstName} {site.surname}, Johannesburg
         </span>
-      )}
+      </figcaption>
+      <Seal />
     </figure>
+  );
+}
+
+/** A round seal: "5×" in the middle, "Salesforce certified" set on a circle around it. */
+function Seal() {
+  return (
+    <span className="seal" role="img" aria-label="Five times Salesforce certified">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <path id="seal-path" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" />
+        </defs>
+        <text>
+          <textPath href="#seal-path" textLength="280">
+            SALESFORCE CERTIFIED · FIVE TIMES ·
+          </textPath>
+        </text>
+      </svg>
+      <b aria-hidden="true">5×</b>
+    </span>
   );
 }
 
@@ -130,124 +150,37 @@ function Rotator() {
   );
 }
 
-/**
- * A quiet network of nodes behind the hero, drawn like the architecture diagrams:
- * nearby nodes link up, and links reach towards the pointer. Pauses off-screen; static under reduced motion.
- */
-function Network() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = ref.current!;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const reduce = prefersReducedMotion();
-    let w = 0,
-      h = 0,
-      raf = 0,
-      visible = true;
-    let nodes: { x: number; y: number; vx: number; vy: number }[] = [];
-    const pointer = { x: -1e4, y: -1e4 };
-    const color = () => getComputedStyle(document.documentElement).getPropertyValue('--net').trim() || '35, 64, 224';
-
-    const size = () => {
-      const r = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = r.width;
-      h = r.height;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(70, (w * h) / 22000));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.22,
-      }));
-    };
-
-    const draw = () => {
-      const c = color();
-      ctx.clearRect(0, 0, w, h);
-      const link = Math.min(150, w / 7);
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        if (!reduce) {
-          a.x += a.vx;
-          a.y += a.vy;
-          if (a.x < 0 || a.x > w) a.vx *= -1;
-          if (a.y < 0 || a.y > h) a.vy *= -1;
-        }
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < link) {
-            ctx.strokeStyle = `rgba(${c}, ${0.16 * (1 - d / link)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-        const dp = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-        if (dp < link * 1.4) {
-          ctx.strokeStyle = `rgba(${c}, ${0.32 * (1 - dp / (link * 1.4))})`;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(pointer.x, pointer.y);
-          ctx.stroke();
-        }
-        ctx.fillStyle = `rgba(${c}, 0.45)`;
-        ctx.fillRect(a.x - 1.5, a.y - 1.5, 3, 3);
-      }
-      if (!reduce && visible) raf = requestAnimationFrame(draw);
-    };
-
-    size();
-    draw();
-    const hero = canvas.parentElement!;
-    const onMove = (e: PointerEvent) => {
-      const r = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - r.left;
-      pointer.y = e.clientY - r.top;
-      if (reduce) draw();
-    };
-    const onLeave = () => {
-      pointer.x = pointer.y = -1e4;
-    };
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting && !document.hidden;
-      cancelAnimationFrame(raf);
-      if (visible && !reduce) raf = requestAnimationFrame(draw);
-    });
-    io.observe(canvas);
-    const ro = new ResizeObserver(() => {
-      size();
-      if (reduce) draw();
-    });
-    ro.observe(canvas);
-    const theme = new MutationObserver(() => reduce && draw());
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    hero.addEventListener('pointermove', onMove);
-    hero.addEventListener('pointerleave', onLeave);
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      ro.disconnect();
-      theme.disconnect();
-      hero.removeEventListener('pointermove', onMove);
-      hero.removeEventListener('pointerleave', onLeave);
-    };
-  }, []);
-  return <canvas className="net" ref={ref} aria-hidden="true" />;
-}
-
 export function Hero() {
   const time = useJhbTime();
+  const ref = useRef<HTMLElement>(null);
+
+  // the column grid lights up around the pointer
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion() || !matchMedia('(pointer: fine)').matches) return;
+    let raf = 0;
+    const onMove = (e: PointerEvent) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
+        el.classList.add('lit');
+      });
+    };
+    const onLeave = () => el.classList.remove('lit');
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerleave', onLeave);
+    return () => {
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerleave', onLeave);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <section className="hero" aria-label="Introduction">
-      <Network />
+    <section className="hero" aria-label="Introduction" ref={ref}>
       <div className="hero-meta">
         <p className="hm-item">
           <span className="live" aria-hidden="true" /> {site.availability}
@@ -260,17 +193,15 @@ export function Hero() {
         </p>
       </div>
 
-      <div className="hero-main">
+      <div className="cover">
         <div className="hero-copy">
           <p className="hello">
-            <span className="hello-wave" aria-hidden="true">
-              ✦
-            </span>{' '}
+            <span className="hello-dash" aria-hidden="true" />
             Hi, I’m
           </p>
           <KineticName />
           <p className="hero-statement">
-            Salesforce developer who also ships <span className="hl">full‑stack</span> React&nbsp;+&nbsp;Postgres products.
+            Salesforce developer who also ships <em className="ital">full‑stack</em> React&nbsp;+&nbsp;Postgres products.
           </p>
           <Rotator />
           <div className="hero-ctas">
@@ -286,6 +217,17 @@ export function Hero() {
               </a>
             )}
           </div>
+          <ul className="hero-figs" aria-label="At a glance">
+            <li>
+              <b>3</b> years on Salesforce
+            </li>
+            <li>
+              <b>15+</b> industries
+            </li>
+            <li>
+              <b>9</b> products shipped
+            </li>
+          </ul>
         </div>
         <Portrait />
       </div>

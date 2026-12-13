@@ -7,7 +7,7 @@ Live at **https://djshift2k19.github.io**.
 ## Stack
 
 - Vite + React + TypeScript, plain CSS (no UI framework)
-- Self-hosted fonts via Fontsource (Poppins for text, Archivo variable width for display, JetBrains Mono for labels)
+- Self-hosted fonts via Fontsource (Schibsted Grotesk for text, Instrument Serif italics for accents, Archivo variable width for display, JetBrains Mono for labels)
 - Architecture diagrams drawn as SVG from data (`src/components/Diagram.tsx`)
 - Tabbed pages via a tiny hash router (`#/work/offramp`), so every tab and product has its own link
 - Dark/light theme, respects `prefers-color-scheme` and `prefers-reduced-motion`

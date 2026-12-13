@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { BackToTop, Cursor, Nav, TABS } from './components/Chrome';
+import { Cursor, Nav, TABS } from './components/Chrome';
 import { Hero } from './components/Hero';
+import { Showcase } from './components/Showcase';
 import { About, Marquee, QuickTour, Stats } from './components/Intro';
 import { Clients, ComponentWall, Contact, Footer, Resume } from './components/Sections';
 import { Arrow, useReveal, useRoute, type Route } from './components/ui';
@@ -66,14 +67,18 @@ export default function App() {
             </>
           )}
           {route === 'work' && <Work sub={sub} />}
-          {route === 'components' && <ComponentWall />}
+          {route === 'components' && (
+            <>
+              <Showcase />
+              <ComponentWall />
+            </>
+          )}
           {route === 'clients' && <Clients sub={sub} />}
           {route === 'contact' && <Contact />}
           <NextTab route={route} />
         </div>
       </main>
       <Footer />
-      <BackToTop />
     </>
   );
 }
