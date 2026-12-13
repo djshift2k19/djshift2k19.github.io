@@ -5,6 +5,34 @@ import { Arrow, Placeholder, prefersReducedMotion, useJhbTime } from './ui';
 
 const NAME = site.firstName.toUpperCase();
 
+// The portrait is bundled at build time if src/assets/me.(jpg|jpeg|png|webp) exists; otherwise a monogram stands in.
+const photo = Object.values(
+  import.meta.glob<string>('../assets/me.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' }),
+)[0];
+
+/** A taped-on photo print, tilted, that straightens on hover. */
+function Portrait() {
+  return (
+    <figure className="portrait">
+      <span className="tape" aria-hidden="true" />
+      <div className="portrait-frame">
+        {photo ? (
+          <img src={photo} alt={`Portrait of ${site.firstName} ${site.surname}`} width={800} height={1000} decoding="async" fetchPriority="high" />
+        ) : (
+          <div className="monogram" role="img" aria-label={`${site.firstName} ${site.surname} monogram`}>
+            <span>S</span>
+            <span>M</span>
+          </div>
+        )}
+      </div>
+      <figcaption>
+        <span>{site.firstName}</span>
+        <span>JHB · 2026</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 /** Giant name whose letters widen and thicken towards the pointer. */
 function KineticName() {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -83,7 +111,7 @@ function Rotator() {
 export function Hero() {
   const time = useJhbTime();
   return (
-    <section className="hero" id="top" aria-label="Introduction">
+    <section className="hero" aria-label="Introduction">
       <div className="hero-meta">
         <p className="hm-item">
           <span className="live" aria-hidden="true" /> Available for developer roles
@@ -101,6 +129,7 @@ export function Hero() {
           fig. 01 — the developer
         </p>
         <KineticName />
+        <Portrait />
         <p className="note note-b" aria-hidden="true">
           ↳ intern 2024 → intermediate 2026
         </p>
@@ -113,20 +142,25 @@ export function Hero() {
         <div className="hero-side">
           <Rotator />
           <div className="hero-ctas">
-            <a className="btn btn-ink" href="#work" data-cursor="Scroll">
+            <a className="btn btn-ink" href="#/work" data-cursor="Open">
               See the work <Arrow dir="e" />
             </a>
-            <a className="btn btn-line" href="#contact">
+            <a className="btn btn-line" href="#/contact">
               Contact
             </a>
           </div>
         </div>
       </div>
 
-      <a className="scroll-cue" href="#marquee" aria-label="Scroll to content">
+      <button
+        type="button"
+        className="scroll-cue"
+        aria-label="Scroll to content"
+        onClick={() => document.getElementById('marquee')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}
+      >
         <span>Scroll</span>
         <span className="scroll-line" aria-hidden="true" />
-      </a>
+      </button>
     </section>
   );
 }

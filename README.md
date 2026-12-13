@@ -9,6 +9,7 @@ Live at **https://djshift2k19.github.io**.
 - Vite + React + TypeScript, plain CSS (no UI framework)
 - Self-hosted fonts via Fontsource (Archivo variable width, JetBrains Mono)
 - Architecture diagrams drawn as SVG from data (`src/components/Diagram.tsx`)
+- Tabbed pages via a tiny hash router (`#/work/offramp`), so every tab and product has its own link
 - Dark/light theme, respects `prefers-color-scheme` and `prefers-reduced-motion`
 - Deployed by GitHub Actions to GitHub Pages (`.github/workflows/deploy.yml`)
 
@@ -30,6 +31,7 @@ npm run og        # re-render public/og.png and the touch icon
 | Component wall, stats, rotating words, marquee | `src/data/wall.ts` |
 | Featured products, diagrams, links | `src/data/products.ts` |
 | Client work, timeline, certifications, awards, skills | `src/data/content.ts` |
+| Home-page portrait | `src/assets/me.jpg` (or .png/.webp, 4:5 crop). Without it, an "SM" monogram shows |
 
 Values written as `[PLACEHOLDER]` are hidden on the live site and highlighted in `npm run dev`.
 

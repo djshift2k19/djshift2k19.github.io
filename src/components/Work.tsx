@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { products, type Product } from '../data/products';
 import { Diagram } from './Diagram';
-import { Arrow, Placeholder } from './ui';
+import { Arrow, Placeholder, prefersReducedMotion } from './ui';
 
 const TONES = ['paper', 'ink', 'cobalt', 'sand'] as const;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -9,7 +9,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 function Card({ p, i, onOpen }: { p: Product; i: number; onOpen: (p: Product) => void }) {
   const tone = TONES[i % TONES.length];
   return (
-    <li className={`card tone-${tone}`} style={{ ['--i' as string]: i }} id={p.id}>
+    <div className={`card tone-${tone}`}>
       <article className="card-in" aria-labelledby={`${p.id}-h`}>
         <div className="card-text">
           <p className="card-top">
@@ -57,7 +57,7 @@ function Card({ p, i, onOpen }: { p: Product; i: number; onOpen: (p: Product) =>
           {p.accentWord}
         </span>
       </article>
-    </li>
+    </div>
   );
 }
 
@@ -164,29 +164,62 @@ function CaseStudy({ p, onClose }: { p: Product | null; onClose: () => void }) {
   );
 }
 
-export function Work() {
+export function Work({ sub }: { sub: string }) {
   const [open, setOpen] = useState<Product | null>(null);
+  const idx = Math.max(0, products.findIndex((q) => q.id === sub));
+  const p = products[idx];
+  const prev = products[(idx - 1 + products.length) % products.length];
+  const next = products[(idx + 1) % products.length];
+  const list = useRef<HTMLOListElement>(null);
+  const mounted = useRef(false);
+  // On narrow screens the picker is a horizontal strip: keep the chosen chip in view.
+  useEffect(() => {
+    const ol = list.current;
+    const a = ol?.querySelector<HTMLElement>('[aria-current]');
+    const smooth = mounted.current && !prefersReducedMotion();
+    mounted.current = true;
+    if (!ol || !a || ol.scrollWidth <= ol.clientWidth) return;
+    const left = a.offsetLeft - (ol.clientWidth - a.offsetWidth) / 2;
+    if (smooth) ol.scrollTo({ left, behavior: 'smooth' });
+    else ol.scrollLeft = left;
+  }, [idx]);
   return (
-    <section className="work" id="work" aria-labelledby="work-title">
+    <section className="work" aria-labelledby="work-title">
       <div className="wrap work-head">
-        <p className="kicker" data-reveal>
+        <p className="kicker">
           <span className="k-num">02</span> Selected work
         </p>
-        <h2 id="work-title" className="display" data-reveal>
-          Eight products.
-          <br />
-          <span className="outline">Designed, built, shipped.</span>
+        <h2 id="work-title" className="display">
+          Eight products. <span className="outline">Designed, built, shipped.</span>
         </h2>
-        <p className="work-intro" data-reveal>
-          Salesforce-native platforms, full-stack apps and developer tooling, all my own builds. Each card opens a case study with
-          the architecture and the decisions behind it.
-        </p>
       </div>
-      <ol className="stack wrap">
-        {products.map((p, i) => (
-          <Card key={p.id} p={p} i={i} onOpen={setOpen} />
-        ))}
-      </ol>
+      <div className="wrap work-grid">
+        <nav className="picker" aria-label="Products">
+          <ol ref={list}>
+            {products.map((q, i) => (
+              <li key={q.id}>
+                <a href={`#/work/${q.id}`} aria-current={q.id === p.id ? 'true' : undefined}>
+                  <span className="pk-n">{pad(i + 1)}</span>
+                  <span className="pk-name">{q.name}</span>
+                  <span className="pk-kind">{q.kind}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p className="picker-note">Salesforce-native platforms, full-stack apps and developer tooling, all my own builds.</p>
+        </nav>
+        <div className="stage" aria-live="polite">
+          <Card key={p.id} p={p} i={idx} onOpen={setOpen} />
+          <div className="stage-nav">
+            <a href={`#/work/${prev.id}`}>
+              <Arrow dir="w" /> {prev.name}
+            </a>
+            <a href={`#/work/${next.id}`}>
+              {next.name} <Arrow dir="e" />
+            </a>
+          </div>
+        </div>
+      </div>
       <CaseStudy p={open} onClose={() => setOpen(null)} />
     </section>
   );

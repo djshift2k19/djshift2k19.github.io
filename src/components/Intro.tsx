@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { marqueeA, marqueeB, stats } from '../data/wall';
-import { prefersReducedMotion, useInView } from './ui';
+import { products } from '../data/products';
+import { Arrow, prefersReducedMotion, useInView } from './ui';
 
 function Row({ items, reverse }: { items: string[]; reverse?: boolean }) {
   const content = (
@@ -147,6 +148,49 @@ export function About() {
           </div>
         </div>
       </div>
+    </section>
+  );
+}
+
+/* ───────────── home: quick tour of the other tabs ───────────── */
+const TOUR = [
+  { href: '#/work', n: '02', title: 'Work', line: 'Eight products I designed, built and shipped, each with its architecture.', tone: 'ink', big: true },
+  { href: '#/about', n: '01', title: 'About', line: 'Intern to intermediate in two years. The story, the certs, the awards.', tone: 'paper' },
+  { href: '#/components', n: '03', title: 'Components', line: '100+ Lightning Web Components, filterable by what they do.', tone: 'sand' },
+  { href: '#/clients', n: '04', title: 'Clients', line: 'Ten industries, from banking to lodges. Described by industry only.', tone: 'paper' },
+  { href: '#/contact', n: '05', title: 'Contact', line: 'Open to developer roles where Salesforce and full-stack meet.', tone: 'cobalt' },
+] as const;
+
+export function QuickTour() {
+  return (
+    <section className="tour wrap" aria-labelledby="tour-title">
+      <p className="kicker" data-reveal>
+        <span className="k-num">→</span> Where to next
+      </p>
+      <h2 id="tour-title" className="sr-only">
+        Explore the portfolio
+      </h2>
+      <ul className="tour-grid">
+        {TOUR.map((t, i) => (
+          <li key={t.href} className={`tile tone-${t.tone}${'big' in t ? ' tile-big' : ''}`} data-reveal style={{ ['--d' as string]: `${i * 70}ms` }}>
+            <a href={t.href} data-cursor="Open">
+              <span className="tile-n">{t.n}</span>
+              <span className="tile-title">{t.title}</span>
+              <span className="tile-line">{t.line}</span>
+              {'big' in t && (
+                <span className="tile-list" aria-hidden="true">
+                  {products.map((p) => (
+                    <span key={p.id}>{p.name}</span>
+                  ))}
+                </span>
+              )}
+              <span className="tile-go" aria-hidden="true">
+                <Arrow dir="e" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -136,7 +136,7 @@ export function Climb() {
   return (
     <section className="climb wrap" id="climb" aria-labelledby="climb-title">
       <p className="kicker" data-reveal>
-        <span className="k-num">05</span> The journey
+        <span className="k-num">01·b</span> The journey
       </p>
       <h2 id="climb-title" className="display" data-reveal>
         Intern to intermediate <span className="outline">in two years.</span>
@@ -218,14 +218,26 @@ function Magnetic({ href, children, external }: { href: string; children: ReactN
   );
 }
 
-export function Contact() {
+export function Footer() {
   const time = useJhbTime();
+  return (
+    <footer className="foot wrap">
+      <p>© {new Date().getFullYear()} {site.firstName} {site.surname}. Designed and built by me.</p>
+      <p>Johannesburg · {time} SAST</p>
+      <button type="button" className="to-top" onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}>
+        Back to top <Arrow dir="up" />
+      </button>
+    </footer>
+  );
+}
+
+export function Contact() {
   const primary = site.email && !/^\[/.test(site.email) ? `mailto:${site.email}` : site.github;
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
       <div className="wrap">
-        <p className="kicker" data-reveal>
-          <span className="k-num">06</span> Contact
+        <p className="kicker">
+          <span className="k-num">05</span> Contact
         </p>
         <h2 id="contact-title" className="contact-big" data-reveal>
           <span>Let’s build</span>
@@ -273,13 +285,6 @@ export function Contact() {
             </a>
           </li>
         </ul>
-        <footer className="foot">
-          <p>© {new Date().getFullYear()} {site.firstName} {site.surname}. Designed and built by me.</p>
-          <p>Johannesburg · {time} SAST</p>
-          <a href="#top" className="to-top">
-            Back to top <Arrow dir="up" />
-          </a>
-        </footer>
       </div>
     </section>
   );
