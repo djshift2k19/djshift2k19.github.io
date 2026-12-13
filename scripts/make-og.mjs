@@ -4,16 +4,13 @@ import { Resvg } from '@resvg/resvg-js';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#fafaf9"/>
-  <text x="96" y="150" font-family="Helvetica Neue" font-weight="600" font-size="64" letter-spacing="-2" fill="#1c1b19">Shepherd</text>
-  <text x="96" y="206" font-family="Helvetica Neue" font-weight="500" font-size="30" fill="#1c1b19">Salesforce Developer · Full-stack</text>
-  <text font-family="Helvetica Neue" font-size="40" fill="#57534e">
-    <tspan x="96" y="330">Salesforce developer who also ships</tspan>
-    <tspan x="96" y="384">full-stack React + Postgres products.</tspan>
-  </text>
-  <line x1="96" y1="500" x2="1104" y2="500" stroke="#d6d3d1"/>
-  <text x="96" y="548" font-family="Menlo" font-size="20" letter-spacing="2" fill="#736d68">APEX · LWC · FLOW · REACT · TYPESCRIPT · POSTGRES</text>
-  <text x="1104" y="548" text-anchor="end" font-family="Menlo" font-size="20" fill="#1c1b19">djshift2k19.github.io</text>
+  <rect width="1200" height="630" fill="#efe9dd"/>
+  <rect x="0" y="470" width="1200" height="160" fill="#2340e0"/>
+  <text x="72" y="96" font-family="Menlo" font-size="20" letter-spacing="3" fill="#48453f">SALESFORCE DEVELOPER · JOHANNESBURG</text>
+  <text x="60" y="300" font-family="Helvetica Neue" font-weight="800" font-size="196" letter-spacing="-8" fill="#141413">SHEPHERD</text>
+  <text x="72" y="388" font-family="Helvetica Neue" font-weight="600" font-size="40" fill="#141413">Mlalazi — builds on Salesforce, ships beyond it.</text>
+  <text x="72" y="562" font-family="Helvetica Neue" font-weight="800" font-size="44" fill="#f4f1ea">APEX · LWC · FLOW · REACT · POSTGRES</text>
+  <text x="1128" y="562" text-anchor="end" font-family="Menlo" font-size="22" fill="#f4f1ea">djshift2k19.github.io</text>
 </svg>`;
 
 const render = (svg, width) =>

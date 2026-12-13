@@ -10,6 +10,8 @@ export type Product = {
   highlights: string[];
   stack: string[];
   link: string; // placeholder until filled in
+  metrics: [string, string][];
+  accentWord: string;
   diagram: DiagramSpec;
 };
 
@@ -32,6 +34,8 @@ export const products: Product[] = [
     ],
     stack: ['Apex', 'LWC', 'Platform Events', 'Custom Metadata', 'Batch & Queueable', 'Visualforce PDF', 'Experience Cloud (LWR)', 'Scheduled Flow'],
     link: '[AGREEMENT_CLOUD_LINK]',
+    metrics: [['15','Lightning Web Components'],['16','custom objects'],['21','Apex test classes']],
+    accentWord: 'signs',
     diagram: {
       title: 'Agreement Cloud architecture',
       groups: [{ label: 'SALESFORCE ORG', x: 8, y: 8, w: 624, h: 246 }],
@@ -79,6 +83,8 @@ export const products: Product[] = [
     ],
     stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Fastify', 'React', 'Vite', 'pnpm monorepo', 'Docker', 'Vitest', 'Playwright', 'Salesforce CLI'],
     link: '[OFFRAMP_LINK]',
+    metrics: [['93%','metadata coverage'],['152','unit & integration tests'],['16','end-to-end tests']],
+    accentWord: 'escapes',
     diagram: {
       title: 'Offramp pipeline',
       groups: [{ label: 'GENERATED APP', x: 474, y: 8, w: 158, h: 246 }],
@@ -126,6 +132,8 @@ export const products: Product[] = [
     ],
     stack: ['TypeScript', 'React 19', 'Vite', 'TanStack Query', 'Hono', 'PostgreSQL 16 (RLS)', 'Better Auth', 'Zod', 'S3 / R2', 'Playwright'],
     link: '[EVIDENCE_LINK]',
+    metrics: [['6','rules enforced in SQL'],['100+','automated tests'],['3','demo tenants']],
+    accentWord: 'proves',
     diagram: {
       title: 'Evidence architecture',
       groups: [{ label: 'POSTGRESQL 16', x: 344, y: 8, w: 288, h: 168 }],
@@ -168,6 +176,8 @@ export const products: Product[] = [
     ],
     stack: ['Apex', 'LWC', 'Field Service', 'Dynamic SOQL', 'SFDX packaging'],
     link: '[PLAN_DOCTOR_LINK]',
+    metrics: [['7','diagnostic checks'],['1','click to fix'],['0','callouts']],
+    accentWord: 'diagnoses',
     diagram: {
       title: 'Plan Doctor architecture',
       groups: [{ label: 'INSIDE THE ORG · NO CALLOUTS', x: 8, y: 8, w: 624, h: 246 }],
@@ -208,6 +218,8 @@ export const products: Product[] = [
     ],
     stack: ['Chrome Extension (MV3)', 'JavaScript', 'Node.js', 'Express', 'SQLite', 'Chart.js'],
     link: '[SF_TRACKER_LINK]',
+    metrics: [['6','work types'],['5 min','aggregation cycle'],['10–30 s','event batching']],
+    accentWord: 'observes',
     diagram: {
       title: 'SF Consultant Tracker architecture',
       groups: [{ label: 'CHROME · MV3', x: 156, y: 14, w: 300, h: 88 }],
@@ -251,6 +263,8 @@ export const products: Product[] = [
     ],
     stack: ['React', 'Vite', 'LWC', 'Apex', 'Queueable + Finalizer', 'Named Credentials', 'LLM document extraction', 'PowerShell'],
     link: '[KYC_SCANNER_LINK]',
+    metrics: [['14','Apex classes'],['3 s','live status polling'],['1','command to deploy']],
+    accentWord: 'verifies',
     diagram: {
       title: 'KYC Document Scanner architecture',
       groups: [{ label: 'SALESFORCE ORG', x: 8, y: 8, w: 486, h: 246 }],
@@ -292,6 +306,8 @@ export const products: Product[] = [
     ],
     stack: ['Flow Orchestration', 'Apex', 'LWC', 'Visualforce PDF', 'Custom Metadata', 'Custom Permissions', 'Jest'],
     link: '[QUOTE_ORCHESTRATION_LINK]',
+    metrics: [['4','orchestration stages'],['39','Apex test methods'],['11','Jest tests']],
+    accentWord: 'approves',
     diagram: {
       title: 'Quote Approval Orchestration architecture',
       groups: [{ label: 'FLOW ORCHESTRATION · QUOTE', x: 150, y: 8, w: 334, h: 150 }],
@@ -336,6 +352,8 @@ export const products: Product[] = [
     ],
     stack: ['Node.js', 'Bash', 'PowerShell', 'Claude Code hooks', 'Agents', 'Salesforce CLI'],
     link: '[CLAUDE_SF_KIT_LINK]',
+    metrics: [['6','review agents'],['9','slash commands'],['2','safety hooks']],
+    accentWord: 'guards',
     diagram: {
       title: 'Claude SF Kit architecture',
       groups: [{ label: 'GLOBAL SAFETY LAYER', x: 314, y: 30, w: 156, h: 214 }],

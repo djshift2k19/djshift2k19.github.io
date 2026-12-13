@@ -7,7 +7,7 @@ Live at **https://djshift2k19.github.io**.
 ## Stack
 
 - Vite + React + TypeScript, plain CSS (no UI framework)
-- Self-hosted fonts via Fontsource (Instrument Serif, IBM Plex Sans, IBM Plex Mono)
+- Self-hosted fonts via Fontsource (Archivo variable width, JetBrains Mono)
 - Architecture diagrams drawn as SVG from data (`src/components/Diagram.tsx`)
 - Dark/light theme, respects `prefers-color-scheme` and `prefers-reduced-motion`
 - Deployed by GitHub Actions to GitHub Pages (`.github/workflows/deploy.yml`)
@@ -27,6 +27,7 @@ npm run og        # re-render public/og.png and the touch icon
 | What | Where |
 |---|---|
 | Name, email, LinkedIn, Trailhead link | `src/data/site.ts` |
+| Component wall, stats, rotating words, marquee | `src/data/wall.ts` |
 | Featured products, diagrams, links | `src/data/products.ts` |
 | Client work, timeline, certifications, awards, skills | `src/data/content.ts` |
 
