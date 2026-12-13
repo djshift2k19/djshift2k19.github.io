@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { Cursor, Nav, TABS } from './components/Chrome';
+import { BackToTop, Cursor, Nav, TABS } from './components/Chrome';
 import { Hero } from './components/Hero';
 import { About, Marquee, QuickTour, Stats } from './components/Intro';
-import { Climb, Clients, ComponentWall, Contact, Footer } from './components/Sections';
+import { Clients, ComponentWall, Contact, Footer, Resume } from './components/Sections';
 import { Arrow, useReveal, useRoute, type Route } from './components/ui';
 import { Work } from './components/Work';
 import { site } from './data/site';
@@ -62,7 +62,7 @@ export default function App() {
           {route === 'about' && (
             <>
               <About />
-              <Climb />
+              <Resume />
             </>
           )}
           {route === 'work' && <Work sub={sub} />}
@@ -73,6 +73,7 @@ export default function App() {
         </div>
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

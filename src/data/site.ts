@@ -4,6 +4,11 @@ export const site = {
   firstName: 'Shepherd',
   surname: 'Mlalazi',
   role: 'Salesforce Developer',
+  title: 'Intermediate Salesforce Developer',
+  employer: 'Cloud23',
+  availability: 'Open to developer roles',
+  workPreference: '[WORK_PREFERENCE]', // e.g. 'Hybrid or remote, Johannesburg'
+  noticePeriod: '[NOTICE_PERIOD]', // e.g. '1 month'
   location: 'Johannesburg, South Africa',
   email: 'shepherdmlalazi3@gmail.com',
   linkedin: 'https://www.linkedin.com/in/shepherd-mlalazi-81a3462a9',

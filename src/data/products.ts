@@ -5,6 +5,8 @@ export type Product = {
   name: string;
   tagline: string;
   kind: 'Salesforce-native' | 'Full-stack' | 'Tooling';
+  /** Honest state of the product, shown on its card. */
+  status: 'In daily use' | 'Working build' | 'Working demo' | 'In active development' | 'v0.1';
   problem: string;
   built: string;
   highlights: string[];
@@ -21,6 +23,7 @@ export const products: Product[] = [
     name: 'Agreement Cloud',
     tagline: 'A Salesforce-native eSignature platform',
     kind: 'Salesforce-native',
+    status: 'Working build',
     problem:
       'Contract signing usually leaves the CRM for a third-party tool, so the agreement, the signer trail and the customer record end up in different systems.',
     built:
@@ -69,6 +72,7 @@ export const products: Product[] = [
     name: 'Offramp',
     tagline: 'A CRM exit engine: Salesforce metadata in, an owned React + Postgres app out',
     kind: 'Full-stack',
+    status: 'In active development',
     problem:
       "A company's processes live in its CRM's metadata: objects, validation rules, layouts, approvals, permissions. Rebuilding that by hand to leave or slim down the platform takes months.",
     built:
@@ -118,6 +122,7 @@ export const products: Product[] = [
     name: 'Evidence',
     tagline: 'Multi-tenant performance and audit-readiness platform',
     kind: 'Full-stack',
+    status: 'Working demo',
     problem:
       'In performance and audit reporting, figures often arrive without proof. The person who prepared a result can approve it, and signed-off numbers quietly change afterwards.',
     built:
@@ -164,6 +169,7 @@ export const products: Product[] = [
     name: 'Stack Quest',
     tagline: 'A gamified course from "what is a file?" to shipping full-stack apps',
     kind: 'Full-stack',
+    status: 'In active development',
     problem:
       'Beginners stall between tutorials: the theory is in one place, the tools in another, and nothing checks their work. Most courses also assume a laptop and a constant connection.',
     built:
@@ -176,7 +182,7 @@ export const products: Product[] = [
       'Content loader rejects any lesson that fails its schema, so authoring mistakes fail the build',
     ],
     stack: ['Next.js', 'TypeScript', 'MDX', 'CodeMirror 6', 'PGlite', 'IndexedDB', 'Supabase', 'Vitest', 'Playwright'],
-    link: '[STACK_QUEST_LINK]',
+    link: 'https://github.com/djshift2k19/stack-quest',
     metrics: [['157','lesson units'],['13','trails'],['125','automated tests']],
     accentWord: 'teaches',
     diagram: {
@@ -212,6 +218,7 @@ export const products: Product[] = [
     name: 'Plan Doctor',
     tagline: 'Field Service maintenance-plan diagnostics',
     kind: 'Salesforce-native',
+    status: 'v0.1',
     problem:
       'When a Field Service maintenance plan stops generating work orders, Salesforce gives no reason. Admins check the plan, every asset and every work rule by hand.',
     built:
@@ -255,6 +262,7 @@ export const products: Product[] = [
     name: 'SF Consultant Tracker',
     tagline: 'Chrome extension, Express API and a time dashboard',
     kind: 'Full-stack',
+    status: 'Working build',
     problem: 'Consultants reconstruct their timesheets from memory, so time spent on configuration, development and testing in Salesforce is guesswork.',
     built:
       'A Manifest V3 Chrome extension that observes activity inside Salesforce. It records page types, clicks, editor activity (keystroke counts only, never content) and idle time, then sends it to an API that classifies it into work types and builds hourly summaries for a live dashboard.',
@@ -297,6 +305,7 @@ export const products: Product[] = [
     name: 'KYC Document Scanner',
     tagline: 'AI-assisted KYC/KYB document checklist inside Salesforce',
     kind: 'Salesforce-native',
+    status: 'Working build',
     problem:
       'Compliance teams open each uploaded ID, registration or tax document and compare it to the record by hand: slow, inconsistent and hard to audit.',
     built:
@@ -340,6 +349,7 @@ export const products: Product[] = [
     name: 'Quote Approval Orchestration',
     tagline: 'Flow Orchestration with Apex decisioning and a reviewer workspace',
     kind: 'Salesforce-native',
+    status: 'Working build',
     problem:
       'Discount approvals happened in email and chat. Reps could approve their own quotes, nothing was audited, and a failed step left a quote stuck.',
     built:
@@ -387,6 +397,7 @@ export const products: Product[] = [
     name: 'Claude SF Kit',
     tagline: 'A safety layer for AI-assisted Salesforce development',
     kind: 'Tooling',
+    status: 'In daily use',
     problem:
       'AI coding agents can deploy to production, print access tokens or query customer data. On consulting teams with many client orgs, one wrong alias is a serious incident.',
     built:

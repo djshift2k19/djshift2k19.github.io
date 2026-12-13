@@ -119,11 +119,12 @@ export function ThemeToggle() {
   );
 }
 
-export const Arrow = ({ dir = 'ne' }: { dir?: 'ne' | 'e' | 'w' | 'up' }) => (
+export const Arrow = ({ dir = 'ne' }: { dir?: 'ne' | 'e' | 'w' | 'up' | 'down' }) => (
   <svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="arrow">
     {dir === 'ne' && <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />}
     {dir === 'e' && <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />}
     {dir === 'w' && <path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5" />}
+    {dir === 'down' && <path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" />}
     {dir === 'up' && <path d="M8 13.5v-11M3.5 7 8 2.5 12.5 7" />}
   </svg>
 );

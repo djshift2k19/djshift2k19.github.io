@@ -2,7 +2,8 @@ import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode }
 import { awards, certifications, deliverySteps, earlierBuilds, engagements, timeline } from '../data/content';
 import { site } from '../data/site';
 import { CATS, wall, type Cat } from '../data/wall';
-import { Arrow, Placeholder, prefersReducedMotion, useInView, useJhbTime } from './ui';
+import { cv } from './assets';
+import { Arrow, Placeholder, prefersReducedMotion, useJhbTime } from './ui';
 
 const kebab = (s: string) =>
   'c-' + s.replace(/_/g, '-').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
@@ -22,8 +23,8 @@ export function ComponentWall() {
           {wall.length} Lightning Web Components <span className="outline">later.</span>
         </h2>
         <p className="wall-intro" data-reveal>
-          Every component I built across my products and client work. Filter by what they do, and hover any tag to see where
-          it shipped. Names that identify a client have been made generic.
+          Components I built or extended across my products and client work. Filter by what they do, and hover any tag to see
+          where it shipped. Names that identify a client have been made generic.
         </p>
       </div>
 
@@ -121,6 +122,7 @@ export function Clients({ sub }: { sub: string }) {
           </h3>
           <p className="dos-brief">{e.brief}</p>
 
+          {e.numbers && (
           <dl className="dos-nums">
             {e.numbers.map(([v, l]) => (
               <div key={l}>
@@ -134,6 +136,7 @@ export function Clients({ sub }: { sub: string }) {
               </div>
             ))}
           </dl>
+          )}
 
           <div className="dos-cols">
             <section>
@@ -232,55 +235,78 @@ function Sticker({ text, small }: { text: string; small: string }) {
   );
 }
 
-export function Climb() {
-  const [ref, inView] = useInView<HTMLOListElement>();
-  const steps = timeline;
+export function Resume() {
+  const items = [...timeline].reverse();
   return (
-    <section className="climb wrap" id="climb" aria-labelledby="climb-title">
+    <section className="resume wrap" aria-labelledby="resume-title">
       <p className="kicker" data-reveal>
-        <span className="k-num">01·b</span> The journey
+        <span className="k-num">01·c</span> Resume
       </p>
-      <h2 id="climb-title" className="display" data-reveal>
+      <h2 id="resume-title" className="display" data-reveal>
         Intern to intermediate <span className="outline">in two years.</span>
       </h2>
+      {cv && (
+        <a className="btn btn-ink resume-cv" href={cv} download={`${site.firstName}-${site.surname}-CV.pdf`} data-reveal>
+          Download my CV <Arrow dir="down" />
+        </a>
+      )}
 
-      <ol className={`steps${inView || prefersReducedMotion() ? ' up' : ''}`} ref={ref}>
-        {steps.map((s, i) => (
-          <li key={s.when} className={`step${s.current ? ' now' : ''}`} style={{ ['--i' as string]: i, ['--h' as string]: `${34 + i * 22}%` }}>
-            <div className="step-bar" aria-hidden="true">
-              <span className="step-lvl">L{i}</span>
-            </div>
-            <div className="step-text">
-              <p className="step-when">{s.when}</p>
-              <h3>{s.title}</h3>
-              {s.org && <p className="step-org">{s.org}</p>}
-              <p className="step-body">{s.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <div className="creds">
-        <div className="certs-block">
-          <h3 className="mini-h" data-reveal>Salesforce certified ×5</h3>
-          <ul className="certs" data-reveal>
-            {certifications.map((c, i) => (
-              <li key={c} className="cert" style={{ ['--r' as string]: `${[-4, 3, -2, 4, -3][i]}deg` }}>
-                <span className="cert-top">Salesforce Certified</span>
-                <span className="cert-name">{c}</span>
+      <div className="resume-grid">
+        <div>
+          <h3 className="col-h" data-reveal>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+              <path d="M3 7h14v9H3zM7.5 7V4.5h5V7M3 11h14" />
+            </svg>
+            Experience
+          </h3>
+          <ol className="tl">
+            {items.map((s) => (
+              <li key={s.when} className={`tl-item${s.current ? ' now' : ''}`} data-reveal>
+                <p className="tl-when">{s.when}</p>
+                <h4 className="tl-title">{s.title}</h4>
+                {s.org && <p className="tl-org">{s.org}</p>}
+                <p className="tl-body">{s.body}</p>
+                {s.points && (
+                  <ul className="tl-points">
+                    {s.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
-          </ul>
+          </ol>
+        </div>
+
+        <div className="creds-col">
+          <h3 className="col-h" data-reveal>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+              <path d="M10 2.5 16 5v4.5c0 3.8-2.6 6.6-6 8-3.4-1.4-6-4.2-6-8V5zM7 10l2 2 4-4" />
+            </svg>
+            Certifications
+          </h3>
+          <ol className="tl tl-certs">
+            {certifications.map((c) => (
+              <li key={c} className="tl-item" data-reveal>
+                <p className="tl-when">Salesforce Certified</p>
+                <h4 className="tl-title">{c}</h4>
+              </li>
+            ))}
+          </ol>
           <Placeholder value={site.trailhead}>
             {(href) => (
-              <a className="text-link" href={href} target="_blank" rel="noreferrer">
-                Verify on Trailhead <Arrow />
+              <a className="text-link verify" href={href} target="_blank" rel="noreferrer" data-reveal>
+                Verify all five on Trailhead <Arrow />
               </a>
             )}
           </Placeholder>
-        </div>
-        <div className="awards-block">
-          <h3 className="mini-h" data-reveal>Awards at Cloud23</h3>
+
+          <h3 className="col-h awards-h" data-reveal>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+              <path d="M10 12.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM7 11.5 6 17.5l4-2 4 2-1-6" />
+            </svg>
+            Awards at Cloud23
+          </h3>
           <div className="stickers" data-reveal>
             {awards.map((a) => (
               <Sticker key={a.title} text={a.title} small={a.org} />

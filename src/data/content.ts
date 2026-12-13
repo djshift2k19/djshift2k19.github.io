@@ -9,7 +9,7 @@ export type Engagement = {
   delivered: string[];
   hardPart: string;
   artefacts: string[];
-  numbers: [string, string][];
+  numbers?: [string, string][];
   tags: string[];
 };
 
@@ -59,9 +59,9 @@ export const engagements: Engagement[] = [
       'Partners had to quote under the same rules on a portal where modals are not supported. I split each tool into one shared form with separate staff and partner hosts, and recorded the trade-offs in an ADR.',
     artefacts: ['Solution design', 'ADR: shared forms for staff and partners', 'Go-live runbook with backup, dry run and rollback', 'End-to-end UAT scripts', 'Training guide', 'Handover document'],
     numbers: [
-      ['1', 'go-live runbook'],
-      ['1', 'dry run, passed'],
+      ['6', 'work streams'],
       ['2', 'audiences, one rule set'],
+      ['1', 'go-live dry run, passed'],
     ],
     tags: ['Apex', 'LWC', 'Experience Cloud', 'Approvals', 'Visualforce PDF', 'Release'],
   },
@@ -106,11 +106,6 @@ export const engagements: Engagement[] = [
     hardPart:
       'Part of the engine existed only in the org, not in source control, so I snapshot-retrieved it before building on it rather than trusting the local copy.',
     artefacts: ['Technical design', 'BA testing deck (non-technical)', 'Demo guide'],
-    numbers: [
-      ['1', 'migration dry run first'],
-      ['2', 'docs for the BA'],
-      ['0', 'records changed by it'],
-    ],
     tags: ['Apex', 'LWC', 'Permission sets', 'Data migration'],
   },
   {
@@ -153,11 +148,6 @@ export const engagements: Engagement[] = [
     hardPart:
       'Telling a senior analyst that stories need to change, without undermining her. Every issue came with a "here is how we can do it".',
     artefacts: ['Requirements clarification log', 'User story review', 'Rewritten overdraft stories', 'Change rationale'],
-    numbers: [
-      ['2', 'orgs compared'],
-      ['3', 'story versions'],
-      ['2', 'clarification logs'],
-    ],
     tags: ['Requirements', 'Solution design', 'Sales Cloud'],
   },
   {
@@ -174,11 +164,6 @@ export const engagements: Engagement[] = [
     ],
     hardPart: 'The org was shared, so every change was retrieved and diffed first, and nothing was deleted or overwritten.',
     artefacts: ['Solution design', 'Build plan', 'Org context notes'],
-    numbers: [
-      ['0', 'Apex classes needed'],
-      ['1', 'serial number, full history'],
-      ['1', 'pitch week'],
-    ],
     tags: ['Field Service', 'Flow', 'Declarative'],
   },
 ];
@@ -208,7 +193,7 @@ export const deliverySteps: { title: string; body: string; artefacts: string[] }
   { title: 'Hand over', body: 'Make it testable and teachable for people who did not build it.', artefacts: ['UAT scripts', 'BA test decks', 'Training & handover docs'] },
 ];
 
-export type TimelineItem = { when: string; title: string; org?: string; body: string; current?: boolean };
+export type TimelineItem = { when: string; title: string; org?: string; body: string; points?: string[]; current?: boolean };
 
 export const timeline: TimelineItem[] = [
   {
@@ -227,12 +212,23 @@ export const timeline: TimelineItem[] = [
     title: 'Junior Developer',
     org: 'Cloud23',
     body: 'Owned features end to end on client builds: integrations, custom components, PDFs and approvals.',
+    points: [
+      'Integrations with SharePoint, DocuSign and DocFox',
+      'Line editors, booking calendars, proposal generators and PDF documents across logistics, hospitality and media',
+      'Enquiry REST APIs and web-to-lead forms feeding Salesforce',
+    ],
   },
   {
     when: 'Jan 2026 – present',
     title: 'Intermediate Salesforce Developer',
     org: 'Cloud23',
     body: 'Lead developer on multi-cloud builds from solution design to go-live, and building full-stack products alongside.',
+    points: [
+      'Led a property group’s leasing approvals into Slack: seven approval flows and 36 scoped releases into a shared UAT org',
+      'Took a lighting manufacturer’s quoting from solution design to a production go-live runbook, for staff and partners',
+      'Lead on an investment bank’s amendments phase: estimates, credit-paper changes and production releases',
+      'Requirements lead on a retail bank’s overdraft stories, reviewed against the live org',
+    ],
     current: true,
   },
 ];

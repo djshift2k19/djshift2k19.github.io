@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { products, type Product } from '../data/products';
 import { Diagram } from './Diagram';
-import { Arrow, Placeholder, prefersReducedMotion } from './ui';
+import { isSet } from '../data/site';
+import { Arrow, prefersReducedMotion } from './ui';
 
 const TONES = ['paper', 'ink', 'cobalt', 'sand'] as const;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -16,7 +17,10 @@ function Card({ p, i, onOpen }: { p: Product; i: number; onOpen: (p: Product) =>
             <span>
               {pad(i + 1)} / {pad(products.length)}
             </span>
-            <span className="card-kind">{p.kind}</span>
+            <span className="card-tags">
+              <span className={`status st-${p.status.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{p.status}</span>
+              <span className="card-kind">{p.kind}</span>
+            </span>
           </p>
           <h3 id={`${p.id}-h`} className="card-name">
             {p.name}
@@ -38,13 +42,13 @@ function Card({ p, i, onOpen }: { p: Product; i: number; onOpen: (p: Product) =>
             <button type="button" className="btn btn-card" onClick={() => onOpen(p)} data-cursor="Read">
               Read the case study <Arrow dir="e" />
             </button>
-            <Placeholder value={p.link}>
-              {(href) => (
-                <a className="card-link" href={href} target="_blank" rel="noreferrer">
-                  Project <Arrow />
-                </a>
-              )}
-            </Placeholder>
+            {isSet(p.link) ? (
+              <a className="card-link" href={p.link} target="_blank" rel="noreferrer">
+                Code on GitHub <Arrow />
+              </a>
+            ) : (
+              <span className="card-private">Private repo · walkthrough on request</span>
+            )}
           </div>
         </div>
         <div className="card-visual">
@@ -94,7 +98,9 @@ function CaseStudy({ p, onClose }: { p: Product | null; onClose: () => void }) {
       {p && (
         <div className="case-in">
           <header className="case-head">
-            <p className="case-kind">{p.kind} · Case study</p>
+            <p className="case-kind">
+              {p.kind} · {p.status} · Case study
+            </p>
             <button type="button" className="case-close" onClick={() => ref.current?.close()} aria-label="Close case study">
               <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
                 <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
@@ -151,13 +157,15 @@ function CaseStudy({ p, onClose }: { p: Product | null; onClose: () => void }) {
             </ul>
           </section>
 
-          <Placeholder value={p.link}>
-            {(href) => (
-              <a className="btn btn-ink case-cta" href={href} target="_blank" rel="noreferrer">
-                Open project <Arrow />
-              </a>
-            )}
-          </Placeholder>
+          {isSet(p.link) ? (
+            <a className="btn btn-ink case-cta" href={p.link} target="_blank" rel="noreferrer">
+              Code on GitHub <Arrow />
+            </a>
+          ) : (
+            <p className="case-private">
+              The code is in a private repository. I’m happy to walk you through it on a call: <a href="#/contact">get in touch</a>.
+            </p>
+          )}
         </div>
       )}
     </dialog>
@@ -190,7 +198,7 @@ export function Work({ sub }: { sub: string }) {
           <span className="k-num">02</span> Selected work
         </p>
         <h2 id="work-title" className="display">
-          Nine products. <span className="outline">Designed, built, shipped.</span>
+          Nine products. <span className="outline">Designed and built by me.</span>
         </h2>
       </div>
       <div className="wrap work-grid">
