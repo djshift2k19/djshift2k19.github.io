@@ -5,3 +5,5 @@ const first = (g: Record<string, string>) => Object.values(g)[0] as string | und
 
 export const photo = first(import.meta.glob<string>('../assets/me.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' }));
 export const cv = first(import.meta.glob<string>('../assets/cv.pdf', { eager: true, query: '?url', import: 'default' }));
+/** A 480px-wide copy of the portrait for phones, if present (src/assets/me-480.jpg). */
+export const photoSmall = first(import.meta.glob<string>('../assets/me-480.jpg', { eager: true, query: '?url', import: 'default' }));

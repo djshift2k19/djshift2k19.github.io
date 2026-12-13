@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { site } from '../data/site';
 import { rotating } from '../data/wall';
-import { cv, photo } from './assets';
+import { cv, photo, photoSmall } from './assets';
 import { Arrow, prefersReducedMotion, useJhbTime } from './ui';
 
 /** A rounded portrait, tilted, with an offset outline frame and a certification sticker. */
@@ -13,6 +13,12 @@ export function Portrait({ variant = 'hero' }: { variant?: 'hero' | 'about' }) {
         {photo ? (
           <img
             src={photo}
+            {...(photoSmall
+              ? {
+                  srcSet: `${photoSmall} 480w, ${photo} 880w`,
+                  sizes: variant === 'hero' ? '(max-width: 760px) 56vw, 29vw' : '(max-width: 1000px) 20rem, 27rem',
+                }
+              : {})}
             alt={`Portrait of ${site.firstName} ${site.surname}`}
             width={880}
             height={1320}
