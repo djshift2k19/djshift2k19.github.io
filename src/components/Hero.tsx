@@ -14,8 +14,8 @@ export function Portrait({ variant = 'hero' }: { variant?: 'hero' | 'about' }) {
           <img
             src={photo}
             alt={`Portrait of ${site.firstName} ${site.surname}`}
-            width={800}
-            height={1000}
+            width={880}
+            height={1320}
             decoding="async"
             {...(variant === 'hero' ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
           />
