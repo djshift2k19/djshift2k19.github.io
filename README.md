@@ -1,0 +1,35 @@
+# djshift2k19.github.io
+
+Personal portfolio of Shepherd, a Salesforce developer in Johannesburg who also ships full-stack React and PostgreSQL products.
+
+Live at **https://djshift2k19.github.io**.
+
+## Stack
+
+- Vite + React + TypeScript, plain CSS (no UI framework)
+- Self-hosted fonts via Fontsource (Instrument Serif, IBM Plex Sans, IBM Plex Mono)
+- Architecture diagrams drawn as SVG from data (`src/components/Diagram.tsx`)
+- Dark/light theme, respects `prefers-color-scheme` and `prefers-reduced-motion`
+- Deployed by GitHub Actions to GitHub Pages (`.github/workflows/deploy.yml`)
+
+## Run locally
+
+```sh
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # type-check + production build into dist/
+npm run preview   # serve the production build
+npm run og        # re-render public/og.png and the touch icon
+```
+
+## Editing content
+
+| What | Where |
+|---|---|
+| Name, email, LinkedIn, Trailhead link | `src/data/site.ts` |
+| Featured products, diagrams, links | `src/data/products.ts` |
+| Client work, timeline, certifications, awards, skills | `src/data/content.ts` |
+
+Values written as `[PLACEHOLDER]` are hidden on the live site and highlighted in `npm run dev`.
+
+Client work is described by industry only. No client names, source code, org data or screenshots are in this repository.
