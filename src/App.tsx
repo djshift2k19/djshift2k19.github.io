@@ -67,7 +67,7 @@ export default function App() {
           )}
           {route === 'work' && <Work sub={sub} />}
           {route === 'components' && <ComponentWall />}
-          {route === 'clients' && <Clients />}
+          {route === 'clients' && <Clients sub={sub} />}
           {route === 'contact' && <Contact />}
           <NextTab route={route} />
         </div>

@@ -163,8 +163,8 @@ export const stats: { value: number; suffix: string; label: string }[] = [
   { value: 100, suffix: '+', label: 'Lightning Web Components' },
   { value: 200, suffix: '+', label: 'Apex classes' },
   { value: 150, suffix: '+', label: 'Apex test classes' },
-  { value: 10, suffix: '', label: 'industries delivered for' },
-  { value: 8, suffix: '', label: 'products of my own' },
+  { value: 15, suffix: '+', label: 'industries delivered for' },
+  { value: 9, suffix: '', label: 'products of my own' },
   { value: 5, suffix: '×', label: 'Salesforce certified' },
 ];
 

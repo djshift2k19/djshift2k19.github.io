@@ -154,10 +154,10 @@ export function About() {
 
 /* ───────────── home: quick tour of the other tabs ───────────── */
 const TOUR = [
-  { href: '#/work', n: '02', title: 'Work', line: 'Eight products I designed, built and shipped, each with its architecture.', tone: 'ink', big: true },
+  { href: '#/work', n: '02', title: 'Work', line: 'Nine products I designed, built and shipped, each with its architecture.', tone: 'ink', big: true },
   { href: '#/about', n: '01', title: 'About', line: 'Intern to intermediate in two years. The story, the certs, the awards.', tone: 'paper' },
   { href: '#/components', n: '03', title: 'Components', line: '100+ Lightning Web Components, filterable by what they do.', tone: 'sand' },
-  { href: '#/clients', n: '04', title: 'Clients', line: 'Ten industries, from banking to lodges. Described by industry only.', tone: 'paper' },
+  { href: '#/clients', n: '04', title: 'Clients', line: 'Seven case files and 11 earlier builds across 15+ industries: approvals, quoting, integrations, go-lives.', tone: 'paper' },
   { href: '#/contact', n: '05', title: 'Contact', line: 'Open to developer roles where Salesforce and full-stack meet.', tone: 'cobalt' },
 ] as const;
 

@@ -2602,3 +2602,324 @@ main:focus {
     font-size: 0.78rem;
   }
 }
+
+/* ═════════════ clients: case files, process, earlier builds ═════════════ */
+.clients {
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+.clients .work-head .display {
+  font-size: clamp(2.2rem, 4.8vw, 4.2rem);
+}
+.clients-intro {
+  max-width: 40rem;
+  color: var(--ink-2);
+  font-size: 1.05rem;
+}
+.clients .pk-kind {
+  font-family: var(--sans, inherit);
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+.dossier {
+  position: relative;
+  padding: clamp(1.5rem, 3.4vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--card);
+  animation: cardIn 0.6s var(--ease) both;
+  overflow: hidden;
+}
+.dossier::before {
+  /* the folder tab */
+  content: '';
+  position: absolute;
+  top: 0;
+  left: clamp(1.5rem, 3.4vw, 2.75rem);
+  width: 7rem;
+  height: 0.45rem;
+  border-radius: 0 0 0.4rem 0.4rem;
+  background: var(--cobalt);
+}
+.dos-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font: 500 0.74rem/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.dos-role {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.dos-ind {
+  margin-top: 1.5rem;
+  font: 500 0.8rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cobalt-text);
+}
+.dos-title {
+  margin-top: 0.6rem;
+  max-width: 22ch;
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.dos-brief {
+  margin-top: 1rem;
+  max-width: 44rem;
+  color: var(--ink-2);
+  font-size: 1.04rem;
+}
+.dos-nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--line);
+}
+.dos-nums dd {
+  display: grid;
+  gap: 0.35rem;
+}
+.dos-nums .m-v {
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  line-height: 1;
+  font-variation-settings: 'wdth' 112;
+}
+.dos-nums .m-l {
+  font: 500 0.72rem/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.dos-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: 1.75rem;
+}
+.dos-h {
+  margin-bottom: 0.85rem;
+  font: 500 0.74rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.dos-list {
+  counter-reset: d;
+  display: grid;
+  gap: 0.75rem;
+}
+.dos-list li {
+  counter-increment: d;
+  position: relative;
+  padding-left: 2.1rem;
+  line-height: 1.5;
+}
+.dos-list li::before {
+  content: counter(d, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  font: 500 0.72rem/1.4 var(--mono);
+  color: var(--cobalt-text);
+}
+.dos-side {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+.dos-hard {
+  padding: 1.1rem 1.2rem;
+  border-radius: 1rem;
+  background: var(--deep);
+  color: #eee8dc;
+}
+.dos-hard .dos-h {
+  color: #93a2ff;
+}
+.dos-hard p {
+  line-height: 1.55;
+}
+.dos-docs {
+  display: grid;
+  gap: 0.45rem;
+}
+.dos-docs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.94rem;
+}
+.dos-docs svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--cobalt-text);
+}
+.dos-tags {
+  font: 0.76rem/1.5 var(--mono);
+  color: var(--ink-2);
+}
+
+/* how I deliver */
+.how {
+  padding-top: clamp(4rem, 8vw, 6rem);
+}
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 1.5rem;
+  border-top: 1.5px solid var(--ink);
+}
+.how-steps > li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.25rem 1.1rem 1.5rem;
+  border-right: 1px solid var(--line);
+}
+.how-steps > li:first-child {
+  padding-left: 0;
+}
+.how-steps > li:last-child {
+  border-right: 0;
+}
+.how-steps > li::before {
+  /* a dot on the rule, like a stop on a line */
+  content: '';
+  position: absolute;
+  top: -0.45rem;
+  left: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--cobalt);
+  border: 2px solid var(--paper);
+}
+.how-steps > li:not(:first-child)::before {
+  left: 1.1rem;
+}
+.how-n {
+  font: 500 0.72rem/1 var(--mono);
+  color: var(--cobalt-text);
+}
+.how-t {
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.how-b {
+  color: var(--ink-2);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.how-a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+}
+.how-a li {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 0.72rem/1.2 var(--mono);
+}
+
+/* earlier builds */
+.earlier {
+  padding-top: clamp(4rem, 8vw, 6rem);
+}
+.earlier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.earlier-grid > li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.25rem 1.3rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  transition: border-color 0.3s, transform 0.5s var(--ease);
+}
+.earlier-grid > li:hover {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+}
+.eb-ind {
+  font: 500 0.72rem/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cobalt-text);
+}
+.eb-t {
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+.eb-l {
+  color: var(--ink-2);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.eb-tags {
+  margin-top: 0.2rem;
+  font: 0.74rem/1.4 var(--mono);
+  color: var(--ink-2);
+}
+
+@media (max-width: 1000px) {
+  .dos-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .how-steps {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 0;
+    border-left: 1.5px solid var(--ink);
+    margin-left: 0.4rem;
+  }
+  .how-steps > li,
+  .how-steps > li:first-child {
+    padding: 0 0 1.75rem 1.5rem;
+    border-right: 0;
+  }
+  .how-steps > li::before,
+  .how-steps > li:not(:first-child)::before {
+    top: 0.05rem;
+    left: -0.5rem;
+  }
+  .earlier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .earlier-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dos-nums {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .dos-nums .m-l,
+  .eb-ind,
+  .how-n,
+  .how-a li,
+  .eb-tags,
+  .dos-tags,
+  .dos-head {
+    font-size: 0.76rem;
+  }
+}

@@ -190,7 +190,7 @@ export function Work({ sub }: { sub: string }) {
           <span className="k-num">02</span> Selected work
         </p>
         <h2 id="work-title" className="display">
-          Eight products. <span className="outline">Designed, built, shipped.</span>
+          Nine products. <span className="outline">Designed, built, shipped.</span>
         </h2>
       </div>
       <div className="wrap work-grid">

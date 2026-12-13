@@ -1,5 +1,5 @@
-import { useId, useRef, useState, type PointerEvent, type ReactNode } from 'react';
-import { awards, certifications, clientWork, timeline } from '../data/content';
+import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { awards, certifications, deliverySteps, earlierBuilds, engagements, timeline } from '../data/content';
 import { site } from '../data/site';
 import { CATS, wall, type Cat } from '../data/wall';
 import { Arrow, Placeholder, prefersReducedMotion, useInView, useJhbTime } from './ui';
@@ -62,45 +62,147 @@ export function ComponentWall() {
 }
 
 /* ───────────── client index ───────────── */
-export function Clients() {
-  const [open, setOpen] = useState<number | null>(0);
+export function Clients({ sub }: { sub: string }) {
+  const idx = Math.max(0, engagements.findIndex((e) => e.id === sub));
+  const e = engagements[idx];
+  const list = useRef<HTMLOListElement>(null);
+  const mounted = useRef(false);
+  useEffect(() => {
+    const ol = list.current;
+    const a = ol?.querySelector<HTMLElement>('[aria-current]');
+    const smooth = mounted.current && !prefersReducedMotion();
+    mounted.current = true;
+    if (!ol || !a || ol.scrollWidth <= ol.clientWidth) return;
+    const left = a.offsetLeft - (ol.clientWidth - a.offsetWidth) / 2;
+    if (smooth) ol.scrollTo({ left, behavior: 'smooth' });
+    else ol.scrollLeft = left;
+  }, [idx]);
+
   return (
-    <section className="clients wrap" id="clients" aria-labelledby="clients-title">
-      <p className="kicker" data-reveal>
-        <span className="k-num">04</span> Client work at Cloud23
-      </p>
-      <h2 id="clients-title" className="display" data-reveal>
-        Ten industries. <span className="outline">Zero names dropped.</span>
-      </h2>
-      <p className="clients-intro" data-reveal>
-        Client work is confidential, so each build is listed by industry.
-      </p>
-      <ol className="index">
-        {clientWork.map((c, i) => {
-          const isOpen = open === i;
-          return (
-            <li key={c.industry} className={`ix${isOpen ? ' open' : ''}`} data-reveal>
-              <button type="button" className="ix-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)} data-cursor={isOpen ? 'Close' : 'Open'}>
-                <span className="ix-num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="ix-ind">{c.industry}</span>
-                <span className="ix-title">{c.title}</span>
-                <span className="ix-plus" aria-hidden="true" />
-              </button>
-              <div className="ix-panel">
-                <div className="ix-inner" inert={!isOpen}>
-                  <p className="ix-sum">{c.summary}</p>
-                  <ul className="ix-points">
-                    {c.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                  <p className="ix-tags">{c.tags.join('  /  ')}</p>
-                </div>
+    <section className="clients" aria-labelledby="clients-title">
+      <div className="wrap work-head">
+        <p className="kicker">
+          <span className="k-num">04</span> Client work at Cloud23
+        </p>
+        <h2 id="clients-title" className="display">
+          15+ client orgs. <span className="outline">Zero names dropped.</span>
+        </h2>
+        <p className="clients-intro">
+          The work behind the job title: approvals, quoting, integrations and releases for real businesses, from solution design
+          to go-live. Client work is confidential, so each one is described by industry.
+        </p>
+      </div>
+
+      <div className="wrap work-grid">
+        <nav className="picker" aria-label="Client engagements">
+          <ol ref={list}>
+            {engagements.map((q, i) => (
+              <li key={q.id}>
+                <a href={`#/clients/${q.id}`} aria-current={q.id === e.id ? 'true' : undefined}>
+                  <span className="pk-n">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="pk-name">{q.industry}</span>
+                  <span className="pk-kind">{q.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <article className="dossier" key={e.id} aria-labelledby="dossier-title" aria-live="polite">
+          <header className="dos-head">
+            <p className="dos-file">
+              Case file {String(idx + 1).padStart(2, '0')} / {String(engagements.length).padStart(2, '0')}
+            </p>
+            <p className="dos-role">{e.role}</p>
+          </header>
+          <p className="dos-ind">{e.industry}</p>
+          <h3 id="dossier-title" className="dos-title">
+            {e.title}
+          </h3>
+          <p className="dos-brief">{e.brief}</p>
+
+          <dl className="dos-nums">
+            {e.numbers.map(([v, l]) => (
+              <div key={l}>
+                <dt className="sr-only">{l}</dt>
+                <dd>
+                  <span className="m-v">{v}</span>
+                  <span className="m-l" aria-hidden="true">
+                    {l}
+                  </span>
+                </dd>
               </div>
+            ))}
+          </dl>
+
+          <div className="dos-cols">
+            <section>
+              <h4 className="dos-h">What I delivered</h4>
+              <ol className="dos-list">
+                {e.delivered.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ol>
+            </section>
+            <div className="dos-side">
+              <section className="dos-hard">
+                <h4 className="dos-h">The hard part</h4>
+                <p>{e.hardPart}</p>
+              </section>
+              <section>
+                <h4 className="dos-h">Paper trail</h4>
+                <ul className="dos-docs">
+                  {e.artefacts.map((a) => (
+                    <li key={a}>
+                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
+                        <path d="M4 1.5h5.5L12.5 4.5v10h-8.5z M9.5 1.5v3h3 M6 8h4.5 M6 10.5h4.5" />
+                      </svg>
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <p className="dos-tags">{e.tags.join('  /  ')}</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div className="wrap how">
+        <p className="kicker" data-reveal>
+          <span className="k-num">04·b</span> How I deliver
+        </p>
+        <ol className="how-steps">
+          {deliverySteps.map((d, i) => (
+            <li key={d.title} data-reveal style={{ ['--d' as string]: `${i * 80}ms` }}>
+              <span className="how-n">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="how-t">{d.title}</h3>
+              <p className="how-b">{d.body}</p>
+              <ul className="how-a">
+                {d.artefacts.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
             </li>
-          );
-        })}
-      </ol>
+          ))}
+        </ol>
+      </div>
+
+      <div className="wrap earlier">
+        <p className="kicker" data-reveal>
+          <span className="k-num">04·c</span> Earlier builds
+        </p>
+        <ul className="earlier-grid">
+          {earlierBuilds.map((b, i) => (
+            <li key={b.title} data-reveal style={{ ['--d' as string]: `${(i % 3) * 60}ms` }}>
+              <p className="eb-ind">{b.industry}</p>
+              <h3 className="eb-t">{b.title}</h3>
+              <p className="eb-l">{b.line}</p>
+              <p className="eb-tags">{b.tags.join(' · ')}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

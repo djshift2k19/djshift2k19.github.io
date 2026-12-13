@@ -30,7 +30,7 @@ npm run og        # re-render public/og.png and the touch icon
 | Name, email, LinkedIn, Trailhead link | `src/data/site.ts` |
 | Component wall, stats, rotating words, marquee | `src/data/wall.ts` |
 | Featured products, diagrams, links | `src/data/products.ts` |
-| Client work, timeline, certifications, awards, skills | `src/data/content.ts` |
+| Client case files, earlier builds, delivery steps, timeline, certifications, awards | `src/data/content.ts` |
 | Home-page portrait | `src/assets/me.jpg` (or .png/.webp, 4:5 crop). Without it, an "SM" monogram shows |
 
 Values written as `[PLACEHOLDER]` are hidden on the live site and highlighted in `npm run dev`.
