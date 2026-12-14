@@ -3035,30 +3035,48 @@ main:focus {
 .hero {
   isolation: isolate;
 }
-/* twelve faint column rules, like a layout grid left on the page */
-.hero::before {
-  content: '';
+.blueprint {
   position: absolute;
-  inset: 0 clamp(1.25rem, 4vw, 3rem);
+  inset: 0;
   z-index: -1;
-  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 12));
-  opacity: 0.55;
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 75%, transparent);
   pointer-events: none;
 }
-.hero::after {
-  content: '';
+.hero-hint {
   position: absolute;
-  inset: 0 clamp(1.25rem, 4vw, 3rem);
-  z-index: -1;
-  background: repeating-linear-gradient(to right, var(--cobalt) 0 1px, transparent 1px calc(100% / 12));
-  opacity: 0;
-  mask-image: radial-gradient(circle 22rem at var(--mx, 50%) var(--my, 50%), #000, transparent 75%);
-  transition: opacity 0.6s var(--ease);
-  pointer-events: none;
+  left: clamp(1.25rem, 4vw, 3rem);
+  bottom: 1.4rem;
+  margin: 0;
+  font: 500 0.76rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  animation: fadeUp 0.9s var(--ease) 1.4s both;
 }
-.hero.lit::after {
-  opacity: 0.6;
+.hero-hint::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.6rem;
+  border-radius: 1px;
+  background: var(--cobalt);
+  animation: blink 1.6s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.hint-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .hint-fine {
+    display: none;
+  }
+  .hint-touch {
+    display: inline;
+  }
 }
 .cover {
   align-self: center;
@@ -3621,8 +3639,8 @@ main:focus {
   .seal b {
     font-size: 1.55rem;
   }
-  .hero::before {
-    background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 4));
+  .hero-hint {
+    display: none;
   }
   .spec {
     grid-template-columns: minmax(0, 1fr);

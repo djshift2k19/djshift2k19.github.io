@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { site } from '../data/site';
 import { rotating } from '../data/wall';
 import { cv, photo, photoSmall } from './assets';
+import { Blueprint } from './Blueprint';
 import { Arrow, prefersReducedMotion, useJhbTime } from './ui';
 
 type Pt = [number, number];
@@ -197,35 +198,9 @@ function Rotator() {
 
 export function Hero() {
   const time = useJhbTime();
-  const ref = useRef<HTMLElement>(null);
-
-  // the column grid lights up around the pointer
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion() || !matchMedia('(pointer: fine)').matches) return;
-    let raf = 0;
-    const onMove = (e: PointerEvent) => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        el.style.setProperty('--my', `${e.clientY - r.top}px`);
-        el.classList.add('lit');
-      });
-    };
-    const onLeave = () => el.classList.remove('lit');
-    el.addEventListener('pointermove', onMove);
-    el.addEventListener('pointerleave', onLeave);
-    return () => {
-      el.removeEventListener('pointermove', onMove);
-      el.removeEventListener('pointerleave', onLeave);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
   return (
-    <section className="hero" aria-label="Introduction" ref={ref}>
+    <section className="hero" aria-label="Introduction">
+      <Blueprint />
       <div className="hero-meta">
         <p className="hm-item">
           <span className="live" aria-hidden="true" /> {site.availability}
@@ -276,6 +251,11 @@ export function Hero() {
         </div>
         <Portrait />
       </div>
+
+      <p className="hero-hint" aria-hidden="true">
+        <span className="hint-fine">Move through the diagram · click anywhere to deploy</span>
+        <span className="hint-touch">Tap the diagram to deploy</span>
+      </p>
 
       <button
         type="button"
