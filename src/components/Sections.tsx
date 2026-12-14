@@ -297,24 +297,26 @@ export function Resume() {
         </div>
         <div className="creds-awards" data-reveal>
           <h3 className="creds-h">Awards at Cloud23</h3>
-          <div className="stickers">
-            {awards.map((a) => (
-              <Sticker key={a.title} text={a.title} small={a.org} />
-            ))}
+          <div className={awardPhoto ? 'award-feature' : undefined}>
+            {awardPhoto && (
+              <figure className="award-photo">
+                <img
+                  src={awardPhoto}
+                  alt="Shepherd Mlalazi holding his 'The Quiet Assassin' certificate at Cloud23"
+                  width={900}
+                  height={1125}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Receiving “The Quiet Assassin”</figcaption>
+              </figure>
+            )}
+            <div className="stickers">
+              {awards.map((a) => (
+                <Sticker key={a.title} text={a.title} small={a.org} />
+              ))}
+            </div>
           </div>
-          {awardPhoto && (
-            <figure className="award-photo">
-              <img
-                src={awardPhoto}
-                alt="Shepherd Mlalazi holding his 'The Quiet Assassin' certificate at Cloud23"
-                width={900}
-                height={1125}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>Receiving “The Quiet Assassin” at Cloud23</figcaption>
-            </figure>
-          )}
         </div>
       </div>
     </section>
