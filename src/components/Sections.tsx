@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode }
 import { awards, certifications, deliverySteps, earlierBuilds, engagements, timeline } from '../data/content';
 import { site } from '../data/site';
 import { CATS, wall, type Cat } from '../data/wall';
-import { cv } from './assets';
+import { awardPhoto, cv } from './assets';
 import { Arrow, Placeholder, prefersReducedMotion, useJhbTime } from './ui';
 
 const kebab = (s: string) =>
@@ -302,6 +302,19 @@ export function Resume() {
               <Sticker key={a.title} text={a.title} small={a.org} />
             ))}
           </div>
+          {awardPhoto && (
+            <figure className="award-photo">
+              <img
+                src={awardPhoto}
+                alt="Shepherd Mlalazi holding his 'The Quiet Assassin' certificate at Cloud23"
+                width={900}
+                height={1125}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Receiving “The Quiet Assassin” at Cloud23</figcaption>
+            </figure>
+          )}
         </div>
       </div>
     </section>

@@ -3553,6 +3553,25 @@ main:focus {
 .creds-awards .stickers {
   margin-top: 1.5rem;
 }
+.award-photo {
+  margin: 2rem 0 0;
+  max-width: 420px;
+}
+.award-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+.award-photo figcaption {
+  margin-top: 0.75rem;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .seal svg,
