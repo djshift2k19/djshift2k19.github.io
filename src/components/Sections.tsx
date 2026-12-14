@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode }
 import { awards, certifications, deliverySteps, earlierBuilds, engagements, timeline } from '../data/content';
 import { site } from '../data/site';
 import { CATS, wall, type Cat } from '../data/wall';
-import { awardPhoto, cv } from './assets';
+import { awardPhoto, cv, trophyPhoto } from './assets';
 import { Arrow, Placeholder, prefersReducedMotion, useJhbTime } from './ui';
 
 const kebab = (s: string) =>
@@ -235,6 +235,11 @@ function Sticker({ text, small }: { text: string; small: string }) {
   );
 }
 
+const AWARD_SHOTS = [
+  { src: awardPhoto, w: 900, h: 1125, alt: "Shepherd Mlalazi holding his 'The Quiet Assassin' certificate at Cloud23" },
+  { src: trophyPhoto, w: 720, h: 900, alt: 'Shepherd Mlalazi holding the FY27 Top Performer, Development trophy at the Cloud23 2025 annual awards' },
+];
+
 export function Resume() {
   const items = [...timeline].reverse();
   return (
@@ -297,26 +302,23 @@ export function Resume() {
         </div>
         <div className="creds-awards" data-reveal>
           <h3 className="creds-h">Awards at Cloud23</h3>
-          <div className={awardPhoto ? 'award-feature' : undefined}>
-            {awardPhoto && (
-              <figure className="award-photo">
-                <img
-                  src={awardPhoto}
-                  alt="Shepherd Mlalazi holding his 'The Quiet Assassin' certificate at Cloud23"
-                  width={900}
-                  height={1125}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>Receiving “The Quiet Assassin”</figcaption>
-              </figure>
-            )}
-            <div className="stickers">
-              {awards.map((a) => (
-                <Sticker key={a.title} text={a.title} small={a.org} />
-              ))}
-            </div>
-          </div>
+          <ul className="award-cards">
+            {awards.map((a, i) => {
+              const shot = AWARD_SHOTS[i];
+              return (
+                <li key={a.title} className={`award-card${shot?.src ? '' : ' no-photo'}`}>
+                  {shot?.src && (
+                    <img className="award-img" src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} loading="lazy" decoding="async" />
+                  )}
+                  <Sticker text={a.title} small={a.org} />
+                  <p className="award-cap">
+                    {a.title}
+                    <span>{a.org}</span>
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>
