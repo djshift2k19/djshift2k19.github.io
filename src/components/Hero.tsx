@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { site } from '../data/site';
 import { rotating } from '../data/wall';
 import { cv, photo, photoSmall } from './assets';
-import { Blueprint } from './Blueprint';
+import { Constellation } from './Constellation';
 import { Arrow, prefersReducedMotion, useJhbTime } from './ui';
 
 type Pt = [number, number];
@@ -200,7 +200,7 @@ export function Hero() {
   const time = useJhbTime();
   return (
     <section className="hero" aria-label="Introduction">
-      <Blueprint />
+      <Constellation />
       <div className="hero-meta">
         <p className="hm-item">
           <span className="live" aria-hidden="true" /> {site.availability}
@@ -251,11 +251,6 @@ export function Hero() {
         </div>
         <Portrait />
       </div>
-
-      <p className="hero-hint" aria-hidden="true">
-        <span className="hint-fine">Hover the diagram · click to run a flow</span>
-        <span className="hint-touch">Tap the diagram to deploy</span>
-      </p>
 
       <button
         type="button"

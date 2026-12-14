@@ -3035,54 +3035,17 @@ main:focus {
 .hero {
   isolation: isolate;
 }
-.blueprint {
+.constellation {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  /* keep the diagram clear of the name: it fades in only on the right */
-  mask-image: linear-gradient(to right, transparent 42%, #000 58%);
+  /* quieter behind the name and intro, full strength on the right */
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.45) 0 38%, #000 62%);
 }
 @media (max-width: 760px) {
-  .blueprint {
-    mask-image: linear-gradient(to bottom, #000 40%, transparent 58%);
-  }
-}
-.hero-hint {
-  position: absolute;
-  left: clamp(1.25rem, 4vw, 3rem);
-  bottom: 1.4rem;
-  margin: 0;
-  font: 500 0.76rem/1 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  animation: fadeUp 0.9s var(--ease) 1.4s both;
-}
-.hero-hint::before {
-  content: '';
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.6rem;
-  border-radius: 1px;
-  background: var(--cobalt);
-  animation: blink 1.6s steps(2) infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0.2;
-  }
-}
-.hint-touch {
-  display: none;
-}
-@media (pointer: coarse) {
-  .hint-fine {
-    display: none;
-  }
-  .hint-touch {
-    display: inline;
+  .constellation {
+    mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.4) 62%);
   }
 }
 .cover {
@@ -3645,9 +3608,6 @@ main:focus {
   }
   .seal b {
     font-size: 1.55rem;
-  }
-  .hero-hint {
-    display: none;
   }
   .spec {
     grid-template-columns: minmax(0, 1fr);
