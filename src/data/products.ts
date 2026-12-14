@@ -353,7 +353,7 @@ export const products: Product[] = [
     problem:
       'Discount approvals happened in email and chat. Reps could approve their own quotes, nothing was audited, and a failed step left a quote stuck.',
     built:
-      'A record-triggered Flow Orchestration on Quote with four stages: prepare, manager, executive and finalize. Reviewers decide in a single-screen LWC workspace. The approval PDF is generated into Files, every decision is written to an immutable audit trail, and a human-in-the-loop step handles failures.',
+      'A record-triggered Flow Orchestration on Quote with four stages: prepare, manager, executive and finalize. Reviewers decide in a single-screen LWC workspace. The approval PDF is generated into Files, every decision is written to an immutable audit trail, and failures go to a manual recovery step.',
     highlights: [
       'Thresholds as data (Custom Metadata): discount above 20% or margin below 15% adds an executive step',
       'Gating uses orchestration variables from step outputs, not a record that may not have refreshed mid-run',
@@ -376,7 +376,7 @@ export const products: Product[] = [
         { id: 'exec', label: '3 · Executive', sub: 'if thresholds hit', x: 166, y: 100, w: 140 },
         { id: 'fin', label: '4 · Finalize', sub: 'PDF → approved', x: 330, y: 100, w: 140, kind: 'key' },
         { id: 'apex', label: 'Apex services', sub: 'decide · thresholds', x: 16, y: 196, kind: 'data' },
-        { id: 'rec', label: 'Recovery step', sub: 'human-in-the-loop', x: 330, y: 196, w: 140 },
+        { id: 'rec', label: 'Recovery step', sub: 'manual review', x: 330, y: 196, w: 140 },
         { id: 'pdf', label: 'Approval PDF', sub: 'saved to Files', x: 504, y: 100, w: 124, kind: 'data' },
         { id: 'audit', label: 'Audit trail', sub: 'immutable events', x: 504, y: 196, w: 124, kind: 'data' },
       ],

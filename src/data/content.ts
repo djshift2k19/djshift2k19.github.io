@@ -30,7 +30,7 @@ export const engagements: Engagement[] = [
       'SharePoint document integration tests fixed, and coverage raised on the approval event publishers',
     ],
     hardPart:
-      'The UAT org also hosts two other streams. A folder deploy would have overwritten their sharing and flows, so I built every release as a scoped, additive package: retrieve, patch, validate, then a human quick-deploys.',
+      'The UAT org also hosts two other streams. A folder deploy would have overwritten their sharing and flows, so I shipped every release as a scoped, additive package: retrieve, patch, validate, then quick-deploy.',
     artefacts: ['36 dated release packages', 'Test scripts for 4 approval journeys, 2 rounds', 'Solution handover document', 'Work plans per change'],
     numbers: [
       ['36', 'release packages'],
