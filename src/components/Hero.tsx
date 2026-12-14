@@ -4,34 +4,80 @@ import { rotating } from '../data/wall';
 import { cv, photo, photoSmall } from './assets';
 import { Arrow, prefersReducedMotion, useJhbTime } from './ui';
 
+type Pt = [number, number];
+
+/** A closed polygon with rounded corners: each corner is cut back by `t` of its edges and curved through the vertex. */
+function roundedPolygon(pts: Pt[], t: number) {
+  const lerp = (a: Pt, b: Pt, k: number): Pt => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  const f = (p: Pt) => `${+p[0].toFixed(4)} ${+p[1].toFixed(4)}`;
+  let d = '';
+  pts.forEach((v, i) => {
+    const prev = pts[(i + pts.length - 1) % pts.length];
+    const next = pts[(i + 1) % pts.length];
+    const a = lerp(v, prev, t);
+    const b = lerp(v, next, t);
+    d += `${i === 0 ? 'M' : 'L'}${f(a)} Q${f(v)} ${f(b)} `;
+  });
+  return d + 'Z';
+}
+
+// Pointy-top hexagon in a 100 x 115.47 box (a regular hexagon's proportions).
+// Starts at the bottom-right corner so the outline's dash gaps can sit mid-way up both vertical sides.
+const HEX_OUTER: Pt[] = [
+  [98, 85.8],
+  [50, 113.5],
+  [2, 85.8],
+  [2, 29.7],
+  [50, 2],
+  [98, 29.7],
+];
+// The same shape in 0–1 units, for clipping the photo.
+const HEX_CLIP: Pt[] = [
+  [0.5, 0],
+  [1, 0.25],
+  [1, 0.75],
+  [0.5, 1],
+  [0, 0.75],
+  [0, 0.25],
+];
+const OUTER_D = roundedPolygon(HEX_OUTER, 0.13);
+const CLIP_D = roundedPolygon(HEX_CLIP, 0.11);
+
 /**
- * The portrait, printed like a plate in a magazine: square edges, crop marks at the corners,
- * a figure caption, and a certification seal whose lettering turns slowly.
+ * The portrait in a hexagon, with an open hexagon outline around it (gaps on both sides),
+ * a caption, and a certification seal whose lettering turns slowly.
  */
 export function Portrait() {
   return (
     <figure className="plate">
-      <span className="crop tl" aria-hidden="true" />
-      <span className="crop tr" aria-hidden="true" />
-      <span className="crop bl" aria-hidden="true" />
-      <span className="crop br" aria-hidden="true" />
-      <div className="plate-img">
-        {photo ? (
-          <img
-            src={photo}
-            {...(photoSmall ? { srcSet: `${photoSmall} 480w, ${photo} 880w`, sizes: '(max-width: 760px) min(62vw, 17rem), 27vw' } : {})}
-            alt={`Portrait of ${site.firstName} ${site.surname}`}
-            width={880}
-            height={1320}
-            decoding="async"
-            fetchPriority="high"
-          />
-        ) : (
-          <div className="monogram" role="img" aria-label={`${site.firstName} ${site.surname} monogram`}>
-            <span>S</span>
-            <span>M</span>
-          </div>
-        )}
+      <div className="hex">
+        <svg className="hex-line" viewBox="0 0 100 115.47" aria-hidden="true">
+          <defs>
+            <clipPath id="hex-clip" clipPathUnits="objectBoundingBox">
+              <path d={CLIP_D} />
+            </clipPath>
+          </defs>
+          <path d={OUTER_D} pathLength={100} />
+        </svg>
+        <div className="hex-img">
+          {photo ? (
+            <img
+              src={photo}
+              {...(photoSmall ? { srcSet: `${photoSmall} 480w, ${photo} 880w`, sizes: '(max-width: 760px) min(52vw, 15rem), 23vw' } : {})}
+              alt={`Portrait of ${site.firstName} ${site.surname}`}
+              width={880}
+              height={1320}
+              decoding="async"
+              fetchPriority="high"
+            />
+          ) : (
+            <div className="monogram" role="img" aria-label={`${site.firstName} ${site.surname} monogram`}>
+              <span>S</span>
+              <span>M</span>
+            </div>
+          )}
+        </div>
+        <Seal />
       </div>
       <figcaption>
         <span>Fig. 01</span>
@@ -39,7 +85,6 @@ export function Portrait() {
           {site.firstName} {site.surname}, Johannesburg
         </span>
       </figcaption>
-      <Seal />
     </figure>
   );
 }

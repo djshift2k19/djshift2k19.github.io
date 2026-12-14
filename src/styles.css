@@ -3174,71 +3174,62 @@ main:focus {
     transform: translateY(1.5rem);
   }
 }
-.plate-img {
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
+.hex {
+  position: relative;
+  aspect-ratio: 100 / 115.47;
+}
+.hex-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* the path starts in the middle of the right edge; the dash pattern leaves a gap there and on the left */
+.hex-line path {
+  fill: none;
+  stroke: var(--cobalt-text);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 43 7;
+  stroke-dashoffset: 2.67;
+  transition: stroke-dashoffset 1.2s var(--ease);
+  animation: hexDraw 1.6s var(--ease) 0.3s both;
+}
+@keyframes hexDraw {
+  from {
+    stroke-dasharray: 0 50;
+  }
+}
+.plate:hover .hex-line path {
+  stroke-dashoffset: 52.67;
+}
+.hex-img {
+  position: absolute;
+  left: 10%;
+  top: 8.66%;
+  width: 80%;
+  height: 82.68%;
+  clip-path: url(#hex-clip);
   background: var(--paper-2);
 }
-.plate-img img {
+.hex-img img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: 50% 8%;
   transition: transform 1.4s var(--ease);
 }
-.plate:hover .plate-img img {
-  transform: scale(1.035);
+.plate:hover .hex-img img {
+  transform: scale(1.04);
 }
-.plate .monogram {
+.hex-img .monogram {
   height: 100%;
-}
-.crop {
-  position: absolute;
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 0 solid var(--ink);
-  transition: transform 0.6s var(--ease);
-}
-.crop.tl {
-  top: -0.65rem;
-  left: -0.65rem;
-  border-top-width: 1px;
-  border-left-width: 1px;
-}
-.crop.tr {
-  top: -0.65rem;
-  right: -0.65rem;
-  border-top-width: 1px;
-  border-right-width: 1px;
-}
-.crop.bl {
-  bottom: 1.6rem;
-  left: -0.65rem;
-  border-bottom-width: 1px;
-  border-left-width: 1px;
-}
-.crop.br {
-  bottom: 1.6rem;
-  right: -0.65rem;
-  border-bottom-width: 1px;
-  border-right-width: 1px;
-}
-.plate:hover .crop.tl {
-  transform: translate(-4px, -4px);
-}
-.plate:hover .crop.tr {
-  transform: translate(4px, -4px);
-}
-.plate:hover .crop.bl {
-  transform: translate(-4px, 4px);
-}
-.plate:hover .crop.br {
-  transform: translate(4px, 4px);
 }
 .plate figcaption {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
   margin-top: 0.75rem;
   font: 500 0.76rem/1.2 var(--mono);
@@ -3252,8 +3243,8 @@ main:focus {
 .seal {
   position: absolute;
   z-index: 4;
-  left: -3.4rem;
-  bottom: 3.5rem;
+  left: -1.5rem;
+  bottom: 12%;
   display: grid;
   place-items: center;
   width: 7.4rem;
@@ -3577,7 +3568,8 @@ main:focus {
 
 @media (prefers-reduced-motion: reduce) {
   .seal svg,
-  .plate {
+  .plate,
+  .hex-line path {
     animation: none;
   }
 }
@@ -3617,9 +3609,14 @@ main:focus {
     font-size: 0.76rem;
   }
   .seal {
-    left: -2.4rem;
-    bottom: 2.6rem;
-    width: 6.6rem;
+    left: -1.5rem;
+    bottom: 6%;
+    width: 5.6rem;
+  }
+  .plate figcaption {
+    flex-wrap: wrap;
+    gap: 0.2rem 0.75rem;
+    text-align: center;
   }
   .seal b {
     font-size: 1.55rem;
