@@ -3040,6 +3040,13 @@ main:focus {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  /* keep the diagram clear of the name: it fades in only on the right */
+  mask-image: linear-gradient(to right, transparent 42%, #000 58%);
+}
+@media (max-width: 760px) {
+  .blueprint {
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 58%);
+  }
 }
 .hero-hint {
   position: absolute;

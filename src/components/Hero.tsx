@@ -109,7 +109,7 @@ function Seal() {
   );
 }
 
-/** Full name, set large. Letters widen and thicken towards the pointer on desktop. */
+/** Full name, set large. Letters widen and thicken towards the pointer while it is over the name (desktop). */
 function KineticName() {
   const ref = useRef<HTMLHeadingElement>(null);
 
@@ -145,12 +145,12 @@ function KineticName() {
       px = -1;
       if (!raf) raf = requestAnimationFrame(paint);
     };
-    const hero = el.closest('.hero') as HTMLElement;
-    hero.addEventListener('pointermove', onMove);
-    hero.addEventListener('pointerleave', onLeave);
+    // only while the pointer is on the name itself, so moving around the diagram leaves it still
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerleave', onLeave);
     return () => {
-      hero.removeEventListener('pointermove', onMove);
-      hero.removeEventListener('pointerleave', onLeave);
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerleave', onLeave);
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -253,7 +253,7 @@ export function Hero() {
       </div>
 
       <p className="hero-hint" aria-hidden="true">
-        <span className="hint-fine">Move through the diagram · click anywhere to deploy</span>
+        <span className="hint-fine">Hover the diagram · click to run a flow</span>
         <span className="hint-touch">Tap the diagram to deploy</span>
       </p>
 

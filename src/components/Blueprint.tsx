@@ -5,7 +5,8 @@ import { prefersReducedMotion } from './ui';
  * The hero background: a live solution-design diagram.
  * Data flows left to right through channels, UI, logic, data, async, integration and external systems.
  * The pointer bends the diagram and lights up the nearest component and everything wired to it.
- * A click (or tap) "deploys": a shockwave jolts the boxes and a flash runs downstream through the flow.
+ * A click (or tap) sends a quiet flash downstream through the flow; now and then one runs by itself.
+ * It sits to the right of the name on desktop and above it on phones, so it never crosses the name.
  * Pauses off-screen; drawn once, still, under reduced motion.
  */
 
@@ -19,6 +20,7 @@ const COLUMNS: string[][] = [
   ['DocuSign', 'SharePoint', 'PostgreSQL', 'React app', 'ERP'],
 ];
 const MOBILE_COLS = [0, 2, 3, 6];
+const DESKTOP_COLS = [1, 3, 5, 6];
 
 type Node = {
   label: string;
@@ -37,7 +39,6 @@ type Node = {
 };
 type Edge = { a: number; b: number; packets: number[]; hot: number };
 type Ring = { x: number; y: number; r: number; life: number };
-type Toast = { x: number; y: number; life: number };
 
 function rng(seed: number) {
   return () => {
@@ -73,7 +74,6 @@ export function Blueprint() {
     let nodes: Node[] = [];
     let edges: Edge[] = [];
     const rings: Ring[] = [];
-    const toasts: Toast[] = [];
     const wave: { node: number; at: number }[] = [];
     const ptr = { x: -1e4, y: -1e4, on: false, last: 0 };
     let hover = -1;
@@ -107,15 +107,16 @@ export function Blueprint() {
       ctx.font = `500 ${fontPx()}px "JetBrains Mono", ui-monospace, monospace`;
 
       const rand = rng(23);
-      const cols = small ? MOBILE_COLS : COLUMNS.map((_, i) => i);
-      const top = small ? 0.1 : 0.17;
-      const bottom = small ? 0.97 : 0.95;
+      const cols = small ? MOBILE_COLS : DESKTOP_COLS;
+      const top = small ? 0.09 : 0.15;
+      const bottom = small ? 0.5 : 0.95;
       nodes = [];
       const colStart: number[] = [];
       cols.forEach((ci, k) => {
-        const labels = small ? COLUMNS[ci].slice(0, 4) : COLUMNS[ci];
+        const labels = small ? COLUMNS[ci].slice(0, 3) : COLUMNS[ci];
         colStart.push(nodes.length);
-        const x = W * (0.05 + (0.9 * k) / (cols.length - 1));
+        // desktop: spread across the right 55%; phones: full width, top band only
+        const x = small ? W * (0.05 + (0.9 * k) / (cols.length - 1)) : W * (0.45 + (0.52 * k) / (cols.length - 1));
         labels.forEach((label, j) => {
           const y = H * (top + ((bottom - top) * (j + 0.5)) / labels.length) + (rand() - 0.5) * H * 0.05;
           const jx = (rand() - 0.5) * W * (small ? 0.03 : 0.035);
@@ -179,18 +180,8 @@ export function Blueprint() {
       return { i: best, d: bd };
     };
 
-    const deploy = (x: number, y: number, now: number) => {
-      rings.push({ x, y, r: 0, life: 1 });
-      toasts.push({ x, y, life: 1 });
-      // jolt
-      for (const n of nodes) {
-        const dx = n.x - x;
-        const dy = n.y - y;
-        const d = Math.hypot(dx, dy) || 1;
-        const k = Math.max(0, 1 - d / 600) * 30;
-        n.vx += (dx / d) * k;
-        n.vy += (dy / d) * k;
-      }
+    const deploy = (x: number, y: number, now: number, ring = true) => {
+      if (ring) rings.push({ x, y, r: 0, life: 0.6 });
       // downstream flash, breadth first from the nearest node
       const start = nearest(x, y).i;
       if (start < 0) return;
@@ -266,7 +257,7 @@ export function Blueprint() {
     const step = (now: number) => {
       frame++;
       // physics: spring home, bend away from the pointer
-      const R = small ? 110 : 170;
+      const R = small ? 90 : 130;
       for (const n of nodes) {
         let fx = (n.hx - n.x) * 0.055;
         let fy = (n.hy - n.y) * 0.055;
@@ -275,7 +266,7 @@ export function Blueprint() {
           const dy = n.y - ptr.y;
           const d = Math.hypot(dx, dy) || 1;
           if (d < R) {
-            const k = Math.pow(1 - d / R, 2) * 3.2;
+            const k = Math.pow(1 - d / R, 2) * 1.1;
             fx += (dx / d) * k;
             fy += (dy / d) * k;
           }
@@ -284,7 +275,7 @@ export function Blueprint() {
         n.vy = (n.vy + fy) * 0.8;
         n.x += n.vx;
         n.y += n.vy;
-        n.flash *= 0.94;
+        n.flash *= 0.965;
       }
       // the deploy wave arriving at nodes
       for (let k = wave.length - 1; k >= 0; k--) {
@@ -301,11 +292,10 @@ export function Blueprint() {
         if (n.d < (small ? 70 : 95)) hover = n.i;
       }
       // a deploy by itself now and then, so touch screens and idle visitors see it too
-      if (now - lastAuto > 7000 && now - ptr.last > 4000) {
+      if (now - lastAuto > 12000 && now - ptr.last > 5000) {
         lastAuto = now;
-        const firsts = nodes.filter((n) => n.col === 0 && n.dim === 1);
-        const pick = (firsts.length ? firsts : nodes)[Math.floor(Math.random() * (firsts.length || nodes.length))];
-        deploy(pick.x, pick.y, now);
+        const pick = nodes[Math.floor(Math.random() * nodes.length)];
+        deploy(pick.x, pick.y, now, false);
       }
     };
 
@@ -323,7 +313,7 @@ export function Blueprint() {
         const on = lit ? lit.has(e.a) && lit.has(e.b) : false;
         const dim = Math.min(nodes[e.a].dim, nodes[e.b].dim);
         const pts = pathPts(e);
-        const a = (on ? 0.7 : 0.2 + e.hot * 0.6) * (on ? 1 : dim);
+        const a = (on ? 0.6 : 0.14 + e.hot * 0.4) * (on ? 1 : dim);
         ctx.strokeStyle = on || e.hot > 0.05 ? `rgba(${col.blue}, ${a})` : `rgba(${col.ink}, ${a})`;
         ctx.lineWidth = on ? 1.4 : 1;
         ctx.beginPath();
@@ -385,12 +375,12 @@ export function Blueprint() {
         const x = n.x - n.w / 2;
         const y = n.y - h / 2;
         roundRect(x, y, n.w, h, 4);
-        ctx.fillStyle = hot > 0.08 ? `rgba(${col.blue}, ${0.15 + hot * 0.85})` : `rgba(${col.paper}, ${0.85 * base})`;
+        ctx.fillStyle = hot > 0.08 ? `rgba(${col.blue}, ${0.1 + hot * 0.45})` : `rgba(${col.paper}, ${0.85 * base})`;
         ctx.fill();
-        ctx.strokeStyle = on || hot > 0.08 ? `rgba(${col.blue}, ${Math.max(on ? 0.95 : 0, hot)})` : `rgba(${col.ink}, ${0.36 * base})`;
+        ctx.strokeStyle = on || hot > 0.08 ? `rgba(${col.blue}, ${Math.max(on ? 0.95 : 0, hot)})` : `rgba(${col.ink}, ${0.26 * base})`;
         ctx.lineWidth = i === hover ? 1.6 : 1;
         ctx.stroke();
-        ctx.fillStyle = hot > 0.45 ? `rgba(${col.on}, ${hot})` : `rgba(${on ? col.blue : col.ink}, ${(on ? 1 : 0.62) * base})`;
+        ctx.fillStyle = hot > 0.6 ? `rgba(${col.on}, ${hot})` : `rgba(${on ? col.blue : col.ink}, ${(on ? 1 : 0.5) * base})`;
         ctx.fillText(n.label, n.x, n.y + 0.5);
       });
 
@@ -409,11 +399,11 @@ export function Blueprint() {
         ctx.fillText(text, tx, ty + 0.5);
       }
 
-      // shockwaves and "deployed" notes
+      // the click ripple
       for (let k = rings.length - 1; k >= 0; k--) {
         const r = rings[k];
-        r.r += 9 + r.r * 0.03;
-        r.life -= 0.018;
+        r.r += 5 + r.r * 0.02;
+        r.life -= 0.02;
         if (r.life <= 0) {
           rings.splice(k, 1);
           continue;
@@ -423,22 +413,6 @@ export function Blueprint() {
         ctx.beginPath();
         ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.strokeStyle = `rgba(${col.blue}, ${r.life * 0.25})`;
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, r.r * 0.6, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      for (let k = toasts.length - 1; k >= 0; k--) {
-        const t = toasts[k];
-        t.life -= 0.009;
-        if (t.life <= 0) {
-          toasts.splice(k, 1);
-          continue;
-        }
-        const a = Math.min(1, t.life * 2.5);
-        ctx.fillStyle = `rgba(${col.blue}, ${a})`;
-        ctx.font = `600 ${fs + 1}px "JetBrains Mono", ui-monospace, monospace`;
-        ctx.fillText('✓ Deploy succeeded', t.x, t.y - 22 - (1 - t.life) * 26);
       }
       void now;
     };
