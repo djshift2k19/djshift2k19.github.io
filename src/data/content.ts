@@ -239,6 +239,7 @@ export const certifications = [
   'Platform App Builder',
   'Business Analyst',
   'Platform Developer I',
+  'AI Associate',
 ];
 
 export const awards = [

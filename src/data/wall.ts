@@ -164,7 +164,7 @@ export const stats: { value: number; suffix: string; label: string }[] = [
   { value: 400, suffix: '+', label: 'automated tests in my products' },
   { value: 15, suffix: '+', label: 'industries delivered for' },
   { value: 9, suffix: '', label: 'products of my own' },
-  { value: 5, suffix: '×', label: 'Salesforce certified' },
+  { value: 6, suffix: '×', label: 'Salesforce certified' },
   { value: 3, suffix: '', label: 'years building on Salesforce' },
 ];
 

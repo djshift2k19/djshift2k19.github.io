@@ -277,7 +277,7 @@ export function Resume() {
       <div className="creds">
         <div className="creds-certs" data-reveal>
           <h3 className="creds-h">
-            Salesforce certifications <span className="creds-count">5</span>
+            Salesforce certifications <span className="creds-count">{certifications.length}</span>
           </h3>
           <ol className="cert-list">
             {certifications.map((c, i) => (
@@ -290,7 +290,7 @@ export function Resume() {
           <Placeholder value={site.trailhead}>
             {(href) => (
               <a className="text-link verify" href={href} target="_blank" rel="noreferrer">
-                Verify all five on Trailhead <Arrow />
+                Verify all six on Trailhead <Arrow />
               </a>
             )}
           </Placeholder>

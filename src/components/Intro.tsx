@@ -102,6 +102,13 @@ const SKILLS: { title: string; items: string[] }[] = [
   },
 ];
 
+const ABOUT_INTRO = [
+  "I'm a Salesforce Developer at Cloud23 in Johannesburg. I taught myself Salesforce, joined Cloud23 as an intern in January 2024, and have been an Intermediate Developer since January 2026.",
+  "I work on client projects from start to finish: gathering requirements, designing the solution, building it in Apex, Lightning Web Components and Flow, and supporting UAT through to go-live. I've delivered for an investment bank, a lighting manufacturer, a property group and a logistics company, among others.",
+  "I started in admin and business analysis, so I understand the business side as well as the code. That's why I write the user stories, solution designs and runbooks, not just the components.",
+  'Outside client work, I build my own products in React, TypeScript and PostgreSQL. I enjoy taking an idea from a blank page to a working app, and it makes me a better Salesforce developer too.',
+];
+
 const ABOUT_STATS: [string, string][] = [
   ['3', 'years on Salesforce'],
   ['15+', 'industries'],
@@ -128,18 +135,12 @@ export function About() {
           </div>
           <div className="about-body">
             <h2 id="about-title" className="about-big" data-reveal>
-              Intern in January 2024. <em className="ital">Leading builds</em> by January 2026.
+              From intern to intermediate developer <em className="ital">in two years.</em>
             </h2>
             <div className="about-cols" data-reveal>
-              <p className="dropcap">
-                I taught myself Salesforce before anyone paid me to write it. At Cloud23, a Salesforce partner, I went from intern to
-                Intermediate Salesforce Developer in two years: approvals moved into Slack for a property group, quoting taken to
-                go-live for a manufacturer, credit papers for an investment bank.
-              </p>
-              <p>
-                As partners move from pure Salesforce work to custom development, I build both sides: on the platform, and off it in
-                React and PostgreSQL. Either way, the rules live where they can’t be bypassed, and tests prove them.
-              </p>
+              {ABOUT_INTRO.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
             <ul className="about-figs" data-reveal>
               {ABOUT_STATS.map(([v, l]) => (

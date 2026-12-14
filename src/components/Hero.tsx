@@ -44,21 +44,21 @@ export function Portrait() {
   );
 }
 
-/** A round seal: "5×" in the middle, "Salesforce certified" set on a circle around it. */
+/** A round seal: "6×" in the middle, "Salesforce certified" set on a circle around it. */
 function Seal() {
   return (
-    <span className="seal" role="img" aria-label="Five times Salesforce certified">
+    <span className="seal" role="img" aria-label="Six times Salesforce certified">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs>
           <path id="seal-path" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" />
         </defs>
         <text>
           <textPath href="#seal-path" textLength="280">
-            SALESFORCE CERTIFIED · FIVE TIMES ·
+            SALESFORCE CERTIFIED · SIX TIMES ·
           </textPath>
         </text>
       </svg>
-      <b aria-hidden="true">5×</b>
+      <b aria-hidden="true">6×</b>
     </span>
   );
 }
