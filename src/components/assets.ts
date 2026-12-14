@@ -7,7 +7,3 @@ export const photo = first(import.meta.glob<string>('../assets/me.{jpg,jpeg,png,
 export const cv = first(import.meta.glob<string>('../assets/cv.pdf', { eager: true, query: '?url', import: 'default' }));
 /** A 480px-wide copy of the portrait for phones, if present (src/assets/me-480.jpg). */
 export const photoSmall = first(import.meta.glob<string>('../assets/me-480.jpg', { eager: true, query: '?url', import: 'default' }));
-/** Photo from the Cloud23 awards evening, shown with the awards (src/assets/award.jpg). */
-export const awardPhoto = first(import.meta.glob<string>('../assets/award.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' }));
-/** Photo with the Top Performer trophy at the 2025 annual awards (src/assets/trophy.jpg). */
-export const trophyPhoto = first(import.meta.glob<string>('../assets/trophy.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' }));

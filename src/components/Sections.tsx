@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode }
 import { awards, certifications, deliverySteps, earlierBuilds, engagements, timeline } from '../data/content';
 import { site } from '../data/site';
 import { CATS, wall, type Cat } from '../data/wall';
-import { awardPhoto, cv, trophyPhoto } from './assets';
+import { cv } from './assets';
 import { Arrow, Placeholder, prefersReducedMotion, useJhbTime } from './ui';
 
 const kebab = (s: string) =>
@@ -235,11 +235,6 @@ function Sticker({ text, small }: { text: string; small: string }) {
   );
 }
 
-const AWARD_SHOTS = [
-  { src: awardPhoto, w: 900, h: 1125, alt: "Shepherd Mlalazi holding his 'The Quiet Assassin' certificate at Cloud23" },
-  { src: trophyPhoto, w: 1200, h: 800, alt: 'Shepherd Mlalazi holding the FY27 Top Performer, Development trophy at the Cloud23 2025 annual awards, with two colleagues' },
-];
-
 export function Resume() {
   const items = [...timeline].reverse();
   return (
@@ -302,32 +297,11 @@ export function Resume() {
         </div>
         <div className="creds-awards" data-reveal>
           <h3 className="creds-h">Awards at Cloud23</h3>
-          <ul className="award-cards">
-            {awards.map((a, i) => {
-              const shot = AWARD_SHOTS[i];
-              return (
-                <li key={a.title} className={`award-card${shot?.src ? '' : ' no-photo'}`}>
-                  {shot?.src && (
-                    <img
-                      className="award-img"
-                      src={shot.src}
-                      alt={shot.alt}
-                      width={shot.w}
-                      height={shot.h}
-                      style={{ aspectRatio: `${shot.w} / ${shot.h}` }}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
-                  <Sticker text={a.title} small={a.org} />
-                  <p className="award-cap">
-                    {a.title}
-                    <span>{a.org}</span>
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="stickers">
+            {awards.map((a) => (
+              <Sticker key={a.title} text={a.title} small={a.org} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
