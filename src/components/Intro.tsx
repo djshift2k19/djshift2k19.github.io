@@ -59,7 +59,7 @@ function CountUp({ to, run }: { to: number; run: boolean }) {
 export function Stats() {
   const [ref, inView] = useInView<HTMLDListElement>();
   return (
-    <section className="stats wrap" aria-label="By the numbers">
+    <section className="stats wrap" id="stats" aria-label="By the numbers">
       <dl ref={ref}>
         {stats.map((s, i) => (
           <div key={s.label} className="stat" style={{ ['--i' as string]: i }}>

@@ -256,7 +256,7 @@ export function Hero() {
         type="button"
         className="scroll-cue"
         aria-label="Scroll to content"
-        onClick={() => document.getElementById('marquee')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}
+        onClick={() => document.getElementById('stats')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}
       >
         <span>Scroll</span>
         <span className="scroll-line" aria-hidden="true" />
